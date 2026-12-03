@@ -485,7 +485,7 @@
           defaultTimes: 3, defaultReps: 1, unit: "セット",
           timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
           standardText: "左右1回ずつで1セット。\n3セット（回）標準。 最大99回",
-          repsMax: 30, speedable: true,
+          repsMax: 30, speedable: false,
           build: function (times) {
             var steps = [];
             for (var s = 1; s <= times; s++) {
@@ -725,7 +725,7 @@
           defaultTimes: 10, defaultReps: 12, unit: "回",
           timesLabel: "運動回数", repsLabel: "スピード値（10で標準スピード、12でやや遅く、20が半分のスピード）",
           standardText: "10回で1セット。1セット標準\n1セットの回(秒)数が10で標準スピード 12でやや遅く 20が半分のスピード",
-          repsMax: 21, speedable: true,
+          repsMax: 21, speedable: false,
           periodMs: function (reps) { return reps * 100; },
           build: function (times) {
             var steps = [];
@@ -1077,6 +1077,8 @@
       loadPersisted();
       if (pruneOldRecords()) persist();
 
+      var lastMenuScrollY = 0;
+
       function $(id) { return document.getElementById(id); }
       function syncVolumeUI() {
         $("volume").value = String(volumeIdx);
@@ -1086,7 +1088,13 @@
         $("view-menu").classList.toggle("hidden", name !== "menu");
         $("view-exercise").classList.toggle("hidden", name !== "exercise");
         $("view-log").classList.toggle("hidden", name !== "log");
-        window.scrollTo(0, 0);
+        if (name === "menu") {
+          requestAnimationFrame(function () {
+            window.scrollTo(0, lastMenuScrollY);
+          });
+        } else {
+          window.scrollTo(0, 0);
+        }
       }
       function backToMenu() {
         clearTimers();
@@ -1451,6 +1459,9 @@
       }
 
       function openExercise(id) {
+        if (!$("view-menu").classList.contains("hidden")) {
+          lastMenuScrollY = window.scrollY || window.pageYOffset || 0;
+        }
         clearTimers();
         stopWav();
         releaseWakeLock();
