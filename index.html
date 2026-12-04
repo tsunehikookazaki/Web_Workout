@@ -1,1577 +1,1675 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>WorkoutBrist Web版</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   岡崎さんの健康アプリと美味しいレシピ | the-okazakis.net
+  </title>
+  <meta content="シニア世代のための健康アプリ、便利なアプリ、手作りの美味しいレシピ、カッティングデータを無料で公開しています。" name="description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
     <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #f4f7f5;
-        --surface: #ffffff;
-        --text: #12211f;
-        --dim: #5c6f6a;
-        --border: #d7e2de;
-        --accent: #0f766e;
-        --accent-ink: #ffffff;
-        --danger: #b91c1c;
-        --speed: #d97706;
-        --notice-bg: #fef6e0;
-        --notice-border: #e3cf8a;
-        --notice-text: #6b5510;
-        --radius: 12px;
+      .tabs {
+        overflow: visible;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0d1514;
-          --surface: #16211f;
-          --text: #eef5f2;
-          --dim: #93a8a2;
-          --border: #263734;
-          --accent: #2dd4bf;
-          --accent-ink: #06231f;
-          --notice-bg: #2a2410;
-          --notice-border: #5c4d1c;
-          --notice-text: #e8d48a;
+      .tabs .container {
+        height: auto;
+        overflow: visible;
+      }
+      .tabs .tab-radio {
+        display: none;
+      }
+      .tabs .tab-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: relative;
+        z-index: 10;
+      }
+      .tabs .tab-nav label {
+        cursor: pointer;
+        user-select: none;
+      }
+      @media (max-width: 768px) {
+        .tabs .tab-nav {
+          grid-template-columns: repeat(2, 1fr);
         }
       }
-      * { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; }
-      body {
-        font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        -webkit-text-size-adjust: 100%;
+      .tabs .tab-panel {
+        display: none;
+        height: auto;
+        overflow: visible;
       }
-      button, [role="button"], select, summary,
-      input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-      button, a { touch-action: manipulation; }
-      button { font-family: inherit; cursor: pointer; }
-      a { color: inherit; }
-      .wrap { margin: 0 auto; width: 100%; max-width: 42rem; padding: 0 1rem 2.5rem; }
-      .wrap-wide { max-width: 48rem; }
-
-      .row-between { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-      .py-head { padding: 1rem 0; }
-      .title-sm { font-size: 1rem; font-weight: 700; margin: 0; }
-      .btn {
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--text);
-        border-radius: var(--radius);
-        padding: 0.5rem 1rem;
-        font-size: 0.875rem;
+      #tab-health:checked ~ .tab-nav label[for="tab-health"],
+      #tab-useful:checked ~ .tab-nav label[for="tab-useful"],
+      #tab-recipe:checked ~ .tab-nav label[for="tab-recipe"],
+      #tab-cutting:checked ~ .tab-nav label[for="tab-cutting"],
+      #tab-youtube:checked ~ .tab-nav label[for="tab-youtube"] {
+        background: #fff;
+        color: #2b6cb0;
         font-weight: 700;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 2.5rem;
+        border-bottom: 3px solid #3182ce;
       }
-      .btn-danger-text { color: var(--danger); }
-      .btn-primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--accent-ink);
-      }
-      .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-      .btn-speed { background: var(--speed); border-color: var(--speed); color: #fff; }
-      .btn-big { min-height: 3.5rem; font-size: 1.125rem; font-weight: 900; border-radius: var(--radius); }
-      .btn:disabled { opacity: 0.5; }
-
-      .notice {
-        background: var(--notice-bg);
-        border: 1px solid var(--notice-border);
-        color: var(--notice-text);
-        border-radius: var(--radius);
-        padding: 0.75rem 1rem;
-        font-size: 0.875rem;
-        font-weight: 700;
-        line-height: 1.6;
-        margin: 0 0 1rem;
+      #tab-health:checked ~ #panel-health,
+      #tab-useful:checked ~ #panel-useful,
+      #tab-recipe:checked ~ #panel-recipe,
+      #tab-cutting:checked ~ #panel-cutting,
+      #tab-youtube:checked ~ #panel-youtube {
+        display: block;
       }
 
-      /* menu list */
-      .menu-list {
-        list-style: none; margin: 0; padding: 0;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: var(--surface);
-        overflow: hidden;
+      .announcement {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+        text-align: left;
+        display: flex;
+        justify-content: flex-start;
       }
-      .menu-list li + li { border-top: 1px solid var(--border); }
-      .menu-item {
-        display: flex; width: 100%; align-items: center; justify-content: space-between;
-        gap: 0.75rem; padding: 0.875rem 1rem; text-align: left;
-        background: none; border: 0; color: var(--text); min-height: 3.5rem;
-      }
-      .menu-item:active { background: var(--bg); }
-      .menu-name { display: block; font-size: 1rem; font-weight: 700; line-height: 1.4; }
-      .menu-sub { display: block; margin-top: 0.125rem; font-size: 0.75rem; color: var(--dim); }
-      .badge {
-        flex-shrink: 0; border-radius: 999px; background: var(--accent);
-        color: var(--accent-ink); padding: 0.25rem 0.625rem;
-        font-size: 0.75rem; font-weight: 900;
+      .announcement .container {
+        display: inline-block;
+        width: auto;
+        max-width: 100%;
+        text-align: left;
+        line-height: 1.8;
+        background: #48bb78;
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-sizing: border-box;
       }
 
-      /* exercise player */
-      h1.ex-name { font-size: 1.25rem; font-weight: 900; line-height: 1.4; margin: 0.25rem 0 0; }
-      .head-progress { text-align: right; font-size: 0.875rem; font-weight: 700; color: var(--dim); margin: 0; }
-      .cue-box {
-        margin-top: 1rem; display: flex; min-height: 11rem; flex-direction: column;
-        align-items: center; justify-content: center;
-        border: 1px solid var(--border); border-radius: var(--radius);
-        background: var(--surface); padding: 2rem 1rem; text-align: center;
+      .cutting-groups {
+        display: grid;
+        gap: 24px;
       }
-      .cue-text { font-size: 2.25rem; font-weight: 900; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
-      @media (min-width: 640px) { .cue-text { font-size: 3rem; } }
-      .cue-idle { font-size: 1.125rem; font-weight: 700; color: var(--dim); margin: 0; }
-      .cue-note { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--dim); }
-      .cue-note-strong { font-weight: 700; }
-      .progress-track { margin-top: 1.5rem; height: 0.5rem; width: 100%; max-width: 24rem; overflow: hidden; border-radius: 999px; background: var(--border); }
-      .progress-bar { height: 100%; background: var(--accent); transition: width 0.3s; }
-
-      .controls { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-      .controls .span2 { grid-column: span 2; }
-      .controls .span3 { grid-column: span 3; }
-
-      .volume-row { margin-top: 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
-      .volume-row label { flex-shrink: 0; font-size: 0.875rem; font-weight: 700; }
-      .volume-row input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2.25rem; }
-      .volume-val { width: 3rem; flex-shrink: 0; text-align: right; font-size: 0.875rem; font-weight: 700; }
-
-      .link-row { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-      .link-row .btn { padding: 0.625rem 1rem; }
-
-      .panel {
-        margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius);
-        background: var(--surface); padding: 1rem;
+      .cutting-group-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
       }
-      .panel h2 { font-size: 1rem; font-weight: 900; margin: 0; }
-      .panel .std { margin: 0.25rem 0 0; white-space: pre-wrap; font-size: 0.875rem; color: var(--dim); line-height: 1.6; }
-      .field-grid { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-      .field label { display: block; font-size: 0.875rem; font-weight: 700; }
-      .field input {
-        margin-top: 0.25rem; width: 100%; border: 1px solid var(--border); border-radius: var(--radius);
-        background: var(--bg); color: var(--text); padding: 0.5rem 0.75rem; font-size: 1rem; min-height: 2.75rem;
+      .cutting-group-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #edf2f7;
       }
-      .form-error { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 700; color: var(--danger); }
-      .btn-apply { margin-top: 0.75rem; width: 100%; min-height: 2.75rem; font-size: 1rem; }
-
-      .explain h2 { font-size: 0.875rem; font-weight: 900; color: var(--dim); }
-      .explain p { margin: 0.5rem 0 0; white-space: pre-wrap; font-size: 1rem; line-height: 1.75; }
-
-      /* log */
-      .log-list { list-style: none; margin: 0.5rem 0 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-      .log-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; }
-      .log-list li + li { border-top: 1px solid var(--border); }
-      .log-name { font-size: 0.9375rem; font-weight: 700; line-height: 1.4; }
-      .log-times { display: block; font-size: 0.75rem; color: var(--dim); margin-top: 0.125rem; }
-      .log-count { flex-shrink: 0; font-size: 1rem; font-weight: 900; }
-      .log-count small { font-size: 0.75rem; font-weight: 700; color: var(--dim); }
-      .log-table-wrap { margin-top: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-      .log-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-      .log-table th, .log-table td { padding: 0.5rem 0.25rem; text-align: center; font-size: 0.8125rem; line-height: 1.3; border-top: 1px solid var(--border); }
-      .log-table thead th { border-top: 0; font-size: 0.75rem; font-weight: 900; color: var(--dim); background: var(--bg); white-space: nowrap; }
-      .log-table th:first-child, .log-table td:first-child { text-align: left; padding-left: 0.625rem; padding-right: 0.375rem; width: 34%; }
-      .log-table td.log-cell-name { font-weight: 700; font-size: 0.8125rem; overflow-wrap: anywhere; }
-      .log-table td.log-cell-count { font-weight: 900; }
-      .log-table td.log-cell-zero { color: var(--dim); font-weight: 500; }
-      .empty-note { margin-top: 0.5rem; border: 1px dashed var(--border); border-radius: var(--radius); padding: 1.5rem 1rem; text-align: center; color: var(--dim); font-size: 0.9375rem; line-height: 1.7; }
-      .confirm-box { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
-      .confirm-box .q { font-size: 0.875rem; font-weight: 700; }
-      .hidden { display: none !important; }
+      .cutting-group-header h3 {
+        margin: 0;
+      }
+      .cutting-folder-path {
+        font-size: 0.85rem;
+        color: #4a5568;
+        background: #f7fafc;
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+      .sub-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 16px;
+      }
+      .sub-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+        background: #fafafa;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .sub-card-title {
+        margin: 0 0 4px;
+        font-size: 1rem;
+      }
+      .sub-card-folder {
+        font-size: 0.8rem;
+        color: #718096;
+        margin: 0;
+      }
+      .sub-preview {
+        width: 100%;
+        height: 150px;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid #edf2f7;
+        border-radius: 8px;
+        padding: 8px;
+        box-sizing: border-box;
+      }
     </style>
-  </head>
-  <body>
-    <!-- ======== MENU ======== -->
-    <main id="view-menu" class="wrap">
-      <div class="row-between py-head">
-        <p class="title-sm">種目を選んでください</p>
-        <button type="button" class="btn" id="btn-open-log">実行記録</button>
-      </div>
-      <p class="notice">
-        記録と回数設定・音量設定は、このブラウザの中にだけ保存されます（記録は過去7日分）。別の端末やブラウザでは別々の記録になります。
+ </head>
+ <body>
+  <a id="top">
+  </a>
+  <!-- ヘッダー -->
+  <header class="site-header">
+   <div class="container">
+    <a class="brand-mark" href="#top">
+     <span aria-hidden="true" class="brand-logo">
+      岡
+     </span>
+     <span>
+      the-okazakis.net
+     </span>
+    </a>
+    <nav aria-label="サポート" class="header-links">
+     <a href="https://www.the-okazakis.net/support/form.html">
+      お問い合わせ
+     </a>
+     <a href="https://www.the-okazakis.net/support/qa.php">
+      Q&amp;A
+     </a>
+    </nav>
+   </div>
+  </header>
+  <!-- ヒーロー -->
+  <section class="hero">
+   <div class="container">
+    <div>
+     <span class="hero-badge">
+      シニア世代を元気に応援
+     </span>
+     <h1>
+      <span class="accent3">
+       健康アプリ
+      </span>
+      と
+      <br/>
+      <span class="accent2">
+       便利なアプリ
+      </span>
+      <br/>
+      <span class="accent">
+       美味しいレシピ
+      </span>
+      を
+      <br/>
+      あなたの毎日に
+      <br/>
+      カッティングデータも
+     </h1>
+     <p>
+      体を動かすアプリ、暮らしを助ける便利なアプリ、そして手作りの美味しいレシピやカッティングデータを無料で公開しています。どうぞご自由にお使いください。
+     </p>
+    </div>
+    <div class="hero-image">
+     <picture>
+      <source media="(max-width: 768px)" srcset="https://www.the-okazakis.net/filedownload/images/image2/hero-illustration-mobile.png"/>
+      <img alt="ストレッチをする岡崎さん夫婦のイラスト" src="https://www.the-okazakis.net/filedownload/images/image2/hero-illustration.png"/>
+     </picture>
+    </div>
+   </div>
+  </section>
+  <!-- 新着情報バナー -->
+  <div class="announcement">
+   <div class="container">
+    <strong>
+     ✨ 新着！
+    </strong>
+    通知読み上げアプリ  NotificationReaderの音声ボリュームを、本体ボリュームとは別に設定できる機能を追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    運動実施お知らせアプリLet&rsquo;ｓDoItのお知らせ文書入力機能追加。声のパラメーターを入力して声を変えられる機能追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    WorkioutBristの二重に起動する不具合を修正
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    カッティングマシンで使えるいろいろなカッティンググデータ .svgを追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    FcmToPdf ブラザーのカッティングマシン CM300でデータをPDF変換するアプリを追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    マシンを使ったワークアウトを記録する TrainingMachineを追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    花掛け印刷（Windows EXE版）を追加しました！町内会・自治会の花掛け管理が簡単に！
+   </div>
+  </div>
+  <!-- タブ -->
+  <section class="tabs">
+   <div class="container">
+    <input checked="" class="tab-radio" id="tab-health" name="tab" type="radio"/>
+    <input class="tab-radio" id="tab-useful" name="tab" type="radio"/>
+    <input class="tab-radio" id="tab-recipe" name="tab" type="radio"/>
+    <input class="tab-radio" id="tab-cutting" name="tab" type="radio"/>
+    <input class="tab-radio" id="tab-youtube" name="tab" type="radio"/>
+    <div class="tab-nav" role="tablist">
+     <label for="tab-health">
+      健康アプリ
+     </label>
+     <label for="tab-useful">
+      便利なアプリ
+     </label>
+     <label for="tab-recipe">
+      美味しいレシピ
+     </label>
+     <label for="tab-cutting">
+      カッティングデータ
+     </label>
+     <label for="tab-youtube">
+      YouTube動画
+     </label>
+    </div>
+    <!-- 健康アプリ -->
+    <div class="tab-panel" id="panel-health">
+     <div class="section-head">
+      <h2>
+       健康アプリ
+      </h2>
+      <p>
+       毎日の運動を楽しく続けるためのAndroidアプリです。
       </p>
-      <ul class="menu-list" id="menu-list"></ul>
-    </main>
-
-    <!-- ======== EXERCISE ======== -->
-    <main id="view-exercise" class="wrap hidden">
-      <div class="row-between" style="padding: 0.75rem 0;">
-        <button type="button" class="btn" id="btn-back">← 戻る</button>
-        <p class="head-progress" id="ex-progress-head"></p>
-      </div>
-      <h1 class="ex-name" id="ex-name"></h1>
-
-      <div class="cue-box" aria-live="polite">
-        <p class="cue-idle" id="cue-idle">スタートボタンで開始</p>
-        <p class="cue-text hidden" id="cue-text"></p>
-        <div class="progress-track hidden" id="progress-track">
-          <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+     </div>
+     <div class="note">
+      <strong>
+       ご利用の前に：
+      </strong>
+      Android 13以上対応です。iPhoneではご利用いただけません。インストール時に「不明なアプリ」と警告が出た場合は、「設定」&rarr;「この提供元を許可」でインストールしてください。その他アクセス権の許可が必要です。掛け声などは
+            VOX：ずんだもん を使用しています。
+     </div>
+     <div class="grid">
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          WorkoutBrist
+         </span>
+         <span class="tag tag-platform tag-android">
+          Webアプリ
+         </span>
         </div>
-        <p class="cue-note hidden" id="cue-note"></p>
-      </div>
-
-      <div class="controls" id="controls"></div>
-
-      <div class="volume-row">
-        <label for="volume">音量</label>
-        <input id="volume" type="range" min="0" max="5" step="1" value="5" aria-label="音声ガイドの音量（0%〜100%の6段階）" />
-        <span class="volume-val" id="volume-val">100%</span>
-      </div>
-
-      <div class="link-row">
-        <a class="btn hidden" id="btn-youtube" href="#" target="_blank" rel="noreferrer">YouTubeで動きを見る</a>
-        <button type="button" class="btn" id="btn-settings" aria-expanded="false">回数変更</button>
-      </div>
-
-      <section class="panel hidden" id="settings-panel">
-        <h2>回数変更</h2>
-        <p class="std" id="settings-std"></p>
-        <div class="field-grid">
-          <div class="field">
-            <label for="set-times" id="label-times"></label>
-            <input id="set-times" type="number" inputmode="numeric" min="1" max="99" step="1" />
-          </div>
-          <div class="field">
-            <label for="set-reps" id="label-reps"></label>
-            <input id="set-reps" type="number" inputmode="numeric" min="1" step="1" />
-          </div>
+        <span class="badge">
+         New 2026.12.04
+        </span>
+       </div>
+       <h3>
+        WorkioutBristのWeb版
+       </h3>
+       <p class="desc">
+        WorkioutBristをWebで使えるようにしました
+        <br/>
+        アプリをインストールするのは面倒だ！という人のために、Web版のアプリにしました。WindowsとAndroidでは動作確認済みです。手持ちの古いPhoneでは動作確認できました、新しい機種では未確認です。
+        <br/>
+        web版ではリモコンシャッターは使えません。
+       </p>
+       <div class="downloads" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/webversion/web_workoutbrist.html">
+         <span class="ico">⬇</span>
+         オープン
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/WorkoutBrist" rel="noopener noreferrer" target="_blank">
+         <span class="ico">&lt;/&gt;</span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          WorkoutBrist
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
         </div>
-        <p class="form-error hidden" id="settings-error"></p>
-        <button type="button" class="btn btn-primary btn-apply" id="btn-settings-apply">変更して戻る</button>
-        <p class="std">※ 変更はこのブラウザに保存されます（1以上のプラスの整数）。</p>
-      </section>
-
-      <section class="panel explain">
-        <h2>説明</h2>
-        <p id="ex-explanation"></p>
-      </section>
-    </main>
-
-    <!-- ======== LOG ======== -->
-    <main id="view-log" class="wrap hidden">
-      <div class="row-between" style="padding: 0.75rem 0;">
-        <button type="button" class="btn" id="btn-log-back">← 戻る</button>
-        <span id="log-actions">
-          <button type="button" class="btn btn-danger-text" id="btn-clear">記録を削除</button>
+        <span class="badge">
+         New 2026.11.28
         </span>
-        <span class="confirm-box hidden" id="log-confirm">
-          <span class="q">すべて削除しますか？</span>
-          <button type="button" class="btn btn-danger" id="btn-clear-yes">削除する</button>
-          <button type="button" class="btn" id="btn-clear-no">キャンセル</button>
+       </div>
+       <h3>
+        ワークアウトと早歩きを合体
+       </h3>
+       <p class="desc">
+        WorkioutBristの二重に起動する不具合を修正しました
+        <br/>
+        ワークアウトと早歩きの2つをインストールするのは面倒だ！という人のために、
+                2つのアプリを合体しました。右上の三点メニューにJTRC熟年体育大学リサーチセンターへのリンクを追加しました。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/WorkoutBrist13.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/WorkoutBrist">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          LetsDoIt
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.11.30
         </span>
-      </div>
-      <h1 style="font-size: 1.125rem; font-weight: 900; margin: 0.25rem 0 0;">実行記録（過去7日分）</h1>
-      <p class="notice" style="margin-top: 0.75rem;">
-        記録はこのブラウザの中にだけ保存されます。別の端末やブラウザでは別々の記録になります。7日より前の記録は自動で消えます。
+       </div>
+       <h3>
+        健康アプリ連携管理 LetsDoIt
+       </h3>
+       <p class="desc">
+        お知らせ文書入力機能を追加。声のパラメーターを入力して声を変えられる機能を追加しました ピッチ1.1 スピード1.0で女性 ピッチ0.6 スピード1.0で男性
+        <br/>
+        アプリに時刻を設定して自動で開く機能を追加しました。3つの時刻を設定できます。昨日ワークアウトをしていなかったら、今日こそ忘れずに
+        <br/>
+        インストール時にアプリに通知の送信を許可してください。
+        <br/>
+        設定や使用方法は右上の縦3点をクリックしてください。
+        <br/>
+        ワークアウトや早歩き、ステップ運動の前日の結果をLetsDoItで一元管理。前日の結果が一覧で分かります。新しいTrainingMachineも連携します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/LetsDoIt122.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/LetsDoIt">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          Step
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        ステップ運動 Step
+       </h3>
+       <p class="desc">
+        ステップ運動で足の衰え防止！階段や段差でも。トレーニングは自動記録されます。ほかのアプリを実施中でもバックグラウンドで実行。右上「&hellip;」の&ldquo;アプリの完全停止&rdquo;で停止します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/Step140.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/Step">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          TrainingMachine
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.11.09
+        </span>
+       </div>
+       <h3>
+        マシンを使ってワークアウト TrainingMachine
+       </h3>
+       <p class="desc">
+        筋トレマシンを使うとき、負荷や椅子の位置などを記録して、実施した運動の記録も７日間記憶するようにしました。予め各値を入力できます。マシンの表示順序を変更できるようにしました（長押しで並び替え）。右上のメニューボタンで使い方を表示します。結果をLetsDoItでお知らせ。
+        <br/>
+        設定値を変えたときの動きを修正
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/TrainingMachine123.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/TrainingMachine">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          Stretch
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        腰・膝向け Workout &amp; Stretch
+       </h3>
+       <h5 class="desc-heading">
+        ワークアウトと早歩きの2つをアプリを合体したWorkoutBristを使用して下さい
+       </h5>
+       <p class="desc">
+        バックグラウンドでも動作するようにしました。
+  		ほかのアプリを起動してもカウントは続きます。
+  		ボタンデザインを統一して、運動履歴も見やすくしました。
+  		YouTubeのリンクを修正し、号令音が出ない不具合を修正しました。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/WorkoutStretchPro200.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/WorkoutStretchPro200">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          Walk
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        早歩き計 Briskwalk
+       </h3>
+       <h5 class="desc-heading">
+        ワークアウトと早歩きの2つをアプリを合体したWorkoutBristを使用して下さい
+       </h5>
+       <p class="desc">
+        15分以上の早歩きで持久力UP。普通歩きと早歩きを3分ずつ交代して記録します。100均やホームセンターで売っているBluetoothのリモコンシャッターで操作できます。ほかのアプリを実施中でもバックグラウンドで実行。右上「&hellip;」の&ldquo;アプリの完全停止&rdquo;で停止します。歩数も記録します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/Briskwalk381.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/Briskwalk381">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+     </div>
+    </div>
+    <!-- 便利なアプリ -->
+    <div class="tab-panel" id="panel-useful">
+     <div class="section-head">
+      <h2>
+       便利なアプリ
+      </h2>
+      <p>
+       暮らしのちょっとした「困った」を助けるアプリ・ツールです。
       </p>
-      <div id="log-body"></div>
-    </main>
-
-    <script>
-      "use strict";
-      // ============================================================
-      // Exercise catalog — transcribed from WorkoutBrist spec: names,
-      // explanations, defaults, YouTube links and per-tick cue
-      // patterns, menu order 0-23.
-      // One step = one timer tick (1 second at normal tempo).
-      // ============================================================
-      function cue(header, text) { return { display: text, speak: text, header: header }; }
-      function silent(header, display) { return { display: display == null ? null : display, speak: null, header: header }; }
-      function count(header, n) { return { display: n + "秒", speak: n + "秒", header: header }; }
-      function counts(header, from, to) { var out = []; for (var n = from; n <= to; n++) out.push(count(header, n)); return out; }
-      function showOnly(header, text) { return { display: text, speak: null, header: header }; }
-
-      function rest10(header) {
-        var steps = [{ display: "10秒リラックス", speak: "10秒リラックス", header: header, rest: true }];
-        for (var n = 9; n >= 4; n--) steps.push({ display: n + "秒", speak: null, header: header, rest: true });
-        for (var m = 3; m >= 1; m--) steps.push({ display: m + "秒", speak: m + "秒", header: header, rest: true });
-        steps.push({ display: "0秒", speak: null, beep: true, header: header, rest: true });
-        return steps;
-      }
-      function restBrief(header) {
-        return [
-          { display: "ちょっと休憩", speak: "ちょっと休憩", header: header, rest: true },
-          { display: "4秒", speak: null, header: header, rest: true },
-          { display: "3秒", speak: "3秒", header: header, rest: true },
-          { display: "2秒", speak: "2秒", header: header, rest: true },
-          { display: "1秒", speak: "1秒", header: header, rest: true },
-          { display: "0秒", speak: null, beep: true, header: header, rest: true }
-        ];
-      }
-      function setHeader(cur, max) { return cur + "/" + max + " セット"; }
-      function repHeader(cur, max) { return cur + "/" + max + " 回"; }
-
-      var EXERCISES = [
-        {
-          id: 0, name: "腓腹筋伸ばし",
-          explanation: "腓腹筋伸ばし\n両手を壁に付けて身体を斜めにし、伸ばしたい方の足をゆっくり後ろに引き、踵を付ける。腰、背中を曲げない。踵が浮かないように。\n\n左右15秒づつが1セット。２セット標準",
-          youtube: "https://youtu.be/suG47Nx_H5A?t=226",
-          defaultTimes: 2, defaultReps: 1, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "左右15秒づつが1セット。２セット標準\n（運動回数２回標準 最大99回）",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var leg = 0; leg < 2; leg++) {
-                steps.push(cue(header, "伸ばして"));
-                steps.push.apply(steps, counts(header, 1, 15));
-                steps.push(silent(header));
-                var isLast = s === times && leg === 1;
-                if (!isLast) {
-                  var nextHeader = leg === 1 ? setHeader(s + 1, times) : header;
-                  steps.push(cue(nextHeader, "足を変えて"));
-                  steps.push(silent(nextHeader), silent(nextHeader), silent(nextHeader));
-                }
-              }
-            }
-            return steps;
-          }
-        },
-        {
-          id: 1, name: "つま先立ち",
-          explanation: "椅子または壁に手をつき、背筋を伸ばし、ゆっくりつま先立ちになる。ゆっくりかかとを下ろす。かかとは床につけないと効果的。息を止めない。15回標準。",
-          youtube: "https://youtu.be/pVUqFOD_1M0?t=63",
-          defaultTimes: 15, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "運動回数15回標準 最大99回",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(
-                cue(header, "ゆっくり上げて"), silent(header),
-                cue(header, "3秒間キープ"), silent(header),
-                count(header, 2), count(header, 3),
-                cue(header, "ゆっくり下げて"), silent(header)
-              );
-            }
-            return steps;
-          }
-        },
-        {
-          id: 2, name: "(立)脚裏伸ばし",
-          explanation: "片方の脚をベット椅子などに載せ延ばす。つま先は上向きにし。骨盤で身体を前に倒し、30秒キープ \n片足交互1回で1セット １セット標準",
-          youtube: "https://youtu.be/8d647I5J4wY?t=14",
-          defaultTimes: 1, defaultReps: 1, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "片足交互1回で1セット １セット標準\n運動回数 1回標準 最大99回",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var leg = 0; leg < 2; leg++) {
-                steps.push(cue(header, "骨盤を倒して"));
-                steps.push(cue(header, "30秒間キープ"));
-                steps.push(silent(header));
-                steps.push.apply(steps, counts(header, 1, 30));
-                var isLast = s === times && leg === 1;
-                if (!isLast) steps.push(cue(header, "足を変えて"), silent(header));
-              }
-            }
-            return steps;
-          }
-        },
-        {
-          id: 3, name: "膝裏ボール(タオル)潰し",
-          explanation: "膝裏ボール潰し\n椅子に座り、膝の裏に小さめのボール(または丸めたタオル)を挟み、ぎゅーっと10秒間押しつぶす。10秒3回で1セット。1セット標準。",
-          youtube: "https://youtu.be/MVzREF4j1lI?t=4",
-          defaultTimes: 3, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "10秒3回で1セット。1セット標準。\n運動回数 1回標準 最大99回",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(cue(header, "つぶして"));
-              steps.push.apply(steps, counts(header, 1, 10));
-              steps.push(cue(header, "ゆるめて"));
-              steps.push(silent(header));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 4, name: "足指じゃんけん",
-          explanation: "足の指でグー、チョキ(裏) パーをする。\nグー指はなるべく深く曲げる。チョキ、パーはなるべく大きく開く. グーのこぶしが出るように\n\nグー チョキ パーを16回標準",
-          youtube: "https://youtu.be/p6agyQN2gco?t=102",
-          defaultTimes: 16, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "グー）チョキ パー、グー（裏）チョキ パーを各8回 16回標準\n最大99",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(cue(header, "グー"));
-              steps.push(cue(header, r % 2 === 1 ? "チョキ" : "裏チョキ"));
-              steps.push(cue(header, "パー"));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 5, name: "足首屈伸",
-          explanation: "膝を伸ばして座るか、床に寝る。足首をゆっくり手前に曲げ、次に向こう側に伸ばす。\nふくらはぎ、足の甲が伸びているのを感じる。\n\n15回標準。",
-          youtube: "https://youtu.be/IxC41pWD2Iw",
-          defaultTimes: 15, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "15回標準 最大99回",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(cue(header, "足首を曲げて"));
-              steps.push(cue(header, "足首を伸ばして"));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 6, name: "(寝)脚裏伸ばし",
-          explanation: "膝の裏伸ばし（寝る）\n仰向けに寝て、片方の足のモモを両手でゆっくり自分の方に引き寄せる。足を延ばして膝の裏が伸びているのを感じる。30秒間キープ。反対の足も同様に。1回（左右1回ずつ）で1セット。1セット標準。",
-          youtube: "https://youtu.be/R0cIFc6S32U?t=12",
-          defaultTimes: 1, defaultReps: 1, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "1回（左右1回ずつ）で1セット。\n1セット（回）標準。最大99回",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var leg = 0; leg < 2; leg++) {
-                steps.push(cue(header, "伸ばして"));
-                steps.push(cue(header, "30秒間キープ"));
-                steps.push(silent(header));
-                steps.push.apply(steps, counts(header, 1, 30));
-                var isLast = s === times && leg === 1;
-                if (!isLast) {
-                  steps.push(cue(header, "足を変えて"));
-                  steps.push(silent(header), silent(header), silent(header), silent(header));
-                }
-              }
-            }
-            return steps;
-          }
-        },
-        {
-          id: 7, name: "膝抱え",
-          explanation: "膝抱え（腰のストレッチ）\n仰向けに寝て、片方の膝を両手で抱え込み、ゆっくり胸の方に引き寄せ20秒キープ。腰が伸びているのを感じる。反対の足も同様に。左右1回ずつで1セット。3セット標準。",
-          youtube: "https://youtu.be/xzK58pHkbME?t=66",
-          defaultTimes: 3, defaultReps: 1, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "左右1回ずつで1セット。\n3セット（回）標準。 最大99回",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var leg = 0; leg < 2; leg++) {
-                steps.push(cue(header, "膝を抱えて引き付ける"));
-                steps.push(silent(header));
-                steps.push(cue(header, "20秒キープ"));
-                steps.push(silent(header));
-                steps.push.apply(steps, counts(header, 1, 20));
-                var isLast = s === times && leg === 1;
-                if (!isLast) steps.push(cue(header, "足を変えて"));
-              }
-            }
-            return steps;
-          }
-        },
-        {
-          id: 8, name: "足上げ腹筋",
-          explanation: "床に寝て、両足を床につかないよう10cm位上げ、20秒キープ\n\n高く上げると効果が薄い\n\n20秒で1セット、３セット標準",
-          youtube: "https://youtu.be/npIGK0blwyk",
-          defaultTimes: 3, defaultReps: 1, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "20秒で1セット、\n3セット（回）標準。 最大99回",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              steps.push(cue(header, "ゆっくり上げて"));
-              steps.push(cue(header, "20秒キープ"));
-              steps.push(silent(header));
-              steps.push.apply(steps, counts(header, 1, 20));
-              steps.push(cue(header, "ゆっくり下げて"));
-              if (s < times) steps.push.apply(steps, rest10(setHeader(s + 1, times)));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 9, name: "レッグライズ",
-          explanation: "仰向けに寝て、手は身体の横に置く\n足はなるべく伸ばす（きつい場合は曲げてもよい.）\n足をそろえてゆっくり上げて(出来れば90度位に)ゆっくりおろす\n下したとき足は床に付けない。\n\n10回で1セット、3セットが標準",
-          youtube: "https://youtu.be/JmG5MLaDS38",
-          defaultTimes: 3, defaultReps: 10, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回数",
-          standardText: "10回で1セット。\n3セット（回）標準。",
-          repsMax: 30, speedable: false,
-          build: function (times, reps) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var n = 1; n <= reps; n++) {
-                steps.push({ display: "上げて " + n + "/" + reps + "回", speak: "上げて", header: header });
-                steps.push({ display: "下げて " + n + "/" + reps + "回", speak: "下げて", header: header });
-              }
-              if (s < times) steps.push.apply(steps, rest10(setHeader(s + 1, times)));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 10, name: "ヒップリフト",
-          explanation: "床に寝て、膝を曲げる。足はべた足。お尻に力を入れ足を踏ん張るように腰を上げ下げする。\nおしりを下げた時床に着けない。おしりを上げた時に足が浮かないように。腰で上げないよう、お尻を触って、力が入っていることを確認。\nレベル1：両手を体側につく\nレベル2：手は胸におく\nレベル３：片足を上げて、反対の足に載せ、手はつく\nレベル４：片足を上げ伸ばし、両手は胸におく。上げた足は反対の足と同じ高さをキープ。両手を伸ばし、上にあげて掌をつけるのが最高。\nSPEEDボタンでスピードアップ\n\n左右それぞれ10回が1セット。合計２セットが標準  片足を上げた場合はそれぞれ１セットずつ、合計２セット",
-          youtube: "https://youtu.be/trf2Ph_WWPQ",
-          defaultTimes: 2, defaultReps: 1, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "10回が1セット。左右それぞれ1セット合計２セット（回）が標準\n片足を上げた場合はそれぞれ１セットずつ, 合計２セット(回)が標準\n最大99回\nSPEEDボタンでも同じ",
-          repsMax: 30, speedable: true,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var n = 1; n <= 10; n++) {
-                steps.push({ display: "上げて " + n + "回", speak: "上げて", header: header });
-                steps.push({ display: "下げて " + n + "回", speak: "下げて", header: header });
-              }
-              if (s < times) steps.push.apply(steps, rest10(setHeader(s + 1, times)));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 11, name: "股関節 内転・外転",
-          explanation: "内もも(内転筋)のストレッチ。\n床に座り、足を前に出し足裏を合わせる。または、床に寝て両膝を曲げて揃える。\n両足を外に倒し足を広げる。広げた時に少し手で押さえ、力を加え足を開く。\n\n10回が1セット。1セットが標準",
-          youtube: "https://youtu.be/kM_M8TeN1qY?t=155",
-          defaultTimes: 10, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "10回で1セット、1セット（回）標準 最大99回",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(
-                silent(header),
-                cue(header, "ゆっくり開いて"),
-                silent(header),
-                silent(header),
-                cue(header, "ゆっくり閉じて")
-              );
-            }
-            return steps;
-          }
-        },
-        {
-          id: 12, name: "バードドック",
-          explanation: "脊柱起立筋の筋トレ（バードドッグ）\n四つ這いになり、両手と両足は肩幅に開きます。\n右手は肘を伸ばし、左足は膝をつたまま足先を上げる。または足を水平に上げ、そのままの姿勢をキープ（キープは３秒が標準 最大10秒）。\n手足を元に戻し、反対側も同じようにする。\n手足を上げるときに、腰を反ったり、姿勢が崩れないように注意する。\n\n左右5回ずつが1セット。1セット標準\n膝を付かずに水平に伸ばすのが普通のバードドックですが、運動の強度が高いので、膝をついて行います。力がついたら足を水平に上げます",
-          youtube: "https://youtu.be/7laXS5K4KcU",
-          defaultTimes: 3, defaultReps: 5, unit: "回",
-          timesLabel: "繰り返し回数", repsLabel: "キープ秒数",
-          standardText: "手足を上げる秒数は3秒（運動回数 最大30秒）、左右5回づつ（１セットの回数）ずつが標準\n運動回数 最大99回 １セットの秒数 最大30秒",
-          repsMax: 10, speedable: false,
-          build: function (times, reps) {
-            var steps = [];
-            for (var c = 1; c <= times; c++) {
-              var header = repHeader(c, times);
-              steps.push(cue(header, c === 1 ? "上げて" : "手足を変えて上げて"));
-              steps.push(cue(header, reps + "秒キープ"));
-              steps.push.apply(steps, counts(header, 1, reps));
-              steps.push(cue(header, "戻して"));
-              steps.push(cue(header, "手足を変えて上げて"));
-              steps.push(cue(header, reps + "秒キープ"));
-              steps.push.apply(steps, counts(header, 1, reps));
-              steps.push(cue(header, "戻して"));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 13, name: "ヒップアブダクション(Belt)",
-          explanation: "椅子に座って足を少し開き、膝にゴムベルトを巻く。\n手をお尻の横に添えて、お尻に力を入れ膝をギュッと開く。\n1秒間キープして、ゆっくり閉じる\nこれを繰り返す。\n\n30回で1セット 3セット標準\n\nベルトは100均一で",
-          youtube: "https://youtu.be/xZGLV-_eOEA",
-          defaultTimes: 3, defaultReps: 30, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "30回で1セット。3セット標準",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var n = 1; n <= 30; n++) {
-                steps.push({ display: "開いて " + n + "/30", speak: "開いて", header: header });
-                steps.push({ display: "1秒キープ " + n + "/30", speak: "1秒キープ", header: header });
-                steps.push({ display: "ゆっくり閉じて " + n + "/30", speak: "ゆっくり閉じて", header: header });
-              }
-              if (s < times) steps.push.apply(steps, restBrief(setHeader(s + 1, times)));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 14, name: "ヒップアダクション(Ball)",
-          explanation: "椅子に座って(寝ながらやってもOK)、膝の間にボール(枕、クッションでもOK)をはさむ。\nモモに力を入れてボールを挟んでつぶす。力をぬいて緩める。再度つぶして、力を抜くこれをリズミカルに繰り返す。\n\n50回で1セット 3セット標準\n\nボールは100均一で",
-          youtube: "https://youtu.be/n7Munc_C_Xo?t=3",
-          defaultTimes: 3, defaultReps: 50, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "50回で1セット。3セット標準",
-          repsMax: 99, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var n = 1; n <= 50; n++) {
-                steps.push({ display: "つぶして " + n + "/50 回", speak: "つぶして", header: header });
-              }
-              if (s < times) steps.push.apply(steps, restBrief(setHeader(s + 1, times)));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 15, name: "スケボー脚屈伸",
-          explanation: "椅子に腰かけ、スケボーに両足をのせて足を曲げ伸ばす。\nつま先、かかとがスケボーから離れないように。\n\n10回で1セット。1セットが標準。\nスケボーの代わりにタオルでも出来る",
-          youtube: null,
-          defaultTimes: 10, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "10回で1セット、1セット標準",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(cue(header, "伸ばして"));
-              steps.push.apply(steps, counts(header, 1, 3));
-              steps.push(cue(header, "曲げて"));
-              steps.push.apply(steps, counts(header, 1, 3));
-              steps.push(count(header, 4));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 16, name: "足上げ",
-          explanation: "出来るだけ浅く座り、背もたれにもたれない。身体を後ろに倒さないで、脚をまっすぐにしたまま、つま先が10cm以上になるよう、足(モモ)を上げる。\n膝を曲げないで、踵から上げる気持ちで。\n\n左右10秒ずつ３回が１セット。1セットが標準",
-          youtube: "https://youtu.be/suG47Nx_H5A?t=42",
-          defaultTimes: 3, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "左右10秒ずつ 3回（1セット）",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var c = 1; c <= times; c++) {
-              var header = repHeader(c, times);
-              steps.push(cue(header, "上げて"));
-              steps.push.apply(steps, counts(header, 1, 10));
-              steps.push(cue(header, "足を変えて上げて"));
-              steps.push.apply(steps, counts(header, 1, 10));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 17, name: "チェアスクワット",
-          explanation: "椅子に座り（腰掛ける程度）、両足を肩幅に広げつま先と膝を同じ方向に向ける、ゆっくり立つ。立ち上がったら、ゆっくり（座るイメージで）腰を下ろす。\n膝がつま先より出ないように。背中が曲がらないように。反動をつけない\n\n10回で1セット。1～2セット標準。",
-          youtube: "https://youtu.be/61gktuGYKfI",
-          defaultTimes: 10, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "10回で1セット。1～2セット標準",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(cue(header, "ゆっくり立って"));
-              steps.push.apply(steps, counts(header, 1, 4));
-              steps.push(cue(header, "ゆっくり座って"));
-              steps.push.apply(steps, counts(header, 1, 5));
-              steps.push(silent(header));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 18, name: "フロントランジ",
-          explanation: "膝の筋力アップ(フロントランジ)\n胸を張って、手を腰に当て、片方の足をゆっくり前に,大きく踏み出す。後ろの膝がつきそうなくらい腰を下ろし、ゆっくり元に戻る。反対の足も同じように。10回で1セット。1セット標準。1セットの回(秒)数が10で標準スピード 12でやや遅く 20が半分のスピード",
-          youtube: "https://youtu.be/yVOKHhqiXlw?t=515",
-          defaultTimes: 10, defaultReps: 12, unit: "回",
-          timesLabel: "運動回数", repsLabel: "スピード値（10で標準スピード、12でやや遅く、20が半分のスピード）",
-          standardText: "10回で1セット。1セット標準\n1セットの回(秒)数が10で標準スピード 12でやや遅く 20が半分のスピード",
-          repsMax: 21, speedable: false,
-          periodMs: function (reps) { return reps * 100; },
-          build: function (times) {
-            var steps = [];
-            for (var c = 1; c <= times; c++) {
-              var header = repHeader(c, times);
-              steps.push(cue(header, "左足踏み出して"));
-              steps.push(cue(header, "元に戻って"));
-              steps.push(cue(header, "右足踏み出して"));
-              steps.push(cue(header, "元に戻って"));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 19, name: "鎌田式テーブルスクワット",
-          explanation: "両手をテーブルにのせ、足は肩幅に広げる。息を吐きながら(吸いながら)、お尻を突き出すように腰を下げる。\n下げたまま5秒間キープして腰を上げる。\n膝がつま先より出ないように。背中が曲がらないように。呼吸を止めない\n\n10回で1セット。1セット標準 目指せ1日3セット！",
-          youtube: "https://youtu.be/e9SqQ71tSX4?t=38",
-          defaultTimes: 10, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "10回で1セット。1セット標準。",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(cue(header, "下げて"));
-              steps.push(cue(header, "5秒間キープ"));
-              steps.push.apply(steps, counts(header, 1, 5));
-              steps.push(cue(header, "上げて"));
-              steps.push(silent(header));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 20, name: "鎌田式ワイドスクワット",
-          explanation: "両手を胸で組む。足は肩幅より10cm程度広げ、つま先を45度程度外に向ける。\n息を吐きながら(吸いながら)、真下に沈み込むように、ゆっくり腰を下げる。\n内ももが張るのに耐える。ゆっくり息を吸いながら(吐きながら)腰を上げる。\n太ももの内側が張るような感じが大事。背中が曲がらないように。膝が内側に入らないように気を付ける。呼吸を止めない\n\n10回で1セット。1セット標準",
-          youtube: "https://youtu.be/S3DJ0ke9624",
-          defaultTimes: 10, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "10回で1セット。1セット標準",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(cue(header, "ゆっくり沈んで"));
-              steps.push.apply(steps, counts(header, 1, 3));
-              steps.push(cue(header, "耐えて"));
-              steps.push(showOnly(header, "耐えて"), showOnly(header, "耐えて"));
-              steps.push(cue(header, "ゆっくり上げて"));
-              steps.push.apply(steps, counts(header, 1, 3));
-              steps.push(silent(header));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 21, name: "鎌田式かかと落とし",
-          explanation: "鎌田式 かかと落とし\n背筋を伸ばし、両足を肩幅に広げ、ゆっくりつま先立ちになる。ゆっくりかかとを落として、すとんと衝撃を与える。膝を痛めないように少しだけ曲げる。10回で1セット。1セット標準。目指せ1日3セット",
-          youtube: "https://youtu.be/gEdSC2LGc10?t=36",
-          defaultTimes: 10, defaultReps: 1, unit: "回",
-          timesLabel: "運動回数", repsLabel: "1セットの回(秒)数",
-          standardText: "10回で1セット。1セット標準",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var r = 1; r <= times; r++) {
-              var header = repHeader(r, times);
-              steps.push(cue(header, "つま先を上げて"));
-              steps.push(silent(header));
-              steps.push(cue(header, "つま先立ちをして"));
-              steps.push(showOnly(header, "さらに伸びをして"));
-              steps.push(cue(header, "かかとを落とす"));
-              steps.push(silent(header));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 22, name: "前モモ伸ばし",
-          explanation: "前モモ伸ばしし\n片方の足を後ろに引き、足を持ってかかとをおしりに引き付ける。前モモが伸びているのを感じる。30秒間キープ。反対の足も同様に。1回（左右1回ずつ）で1セット。1セット標準。足が持てない場合はタオルなどを使って引き付ける。モモを後ろに引くとより効果的。 足が横に出ないように、前に出ないように、腰が反らないように注意する。",
-          youtube: "https://youtu.be/sRvbL3eflz0",
-          defaultTimes: 1, defaultReps: 1, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "左右1回づつで1セット。1セット標準。",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              steps.push(cue(header, "足をお尻に引き付け前ももを伸ばす"));
-              steps.push(cue(header, "30秒間キープ"));
-              steps.push.apply(steps, counts(header, 1, 30));
-            }
-            return steps;
-          }
-        },
-        {
-          id: 23, name: "(座)脚裏伸ばし",
-          explanation: "膝の裏伸ばし（座る）\n椅子に浅めに腰掛け、片方の足を伸ばし、つま先を自分の方に向ける。膝の裏が伸びているのを感じる。30秒間キープ。反対の足も同様に。1回（左右1回ずつ）で1セット。1セット標準。",
-          youtube: "https://youtu.be/suG47Nx_H5A?t=46",
-          defaultTimes: 1, defaultReps: 1, unit: "セット",
-          timesLabel: "運動回数（セット数）", repsLabel: "1セットの回(秒)数",
-          standardText: "1回（左右1回ずつ）で1セット。1セット標準。",
-          repsMax: 30, speedable: false,
-          build: function (times) {
-            var steps = [];
-            for (var s = 1; s <= times; s++) {
-              var header = setHeader(s, times);
-              for (var leg = 0; leg < 2; leg++) {
-                steps.push(cue(header, "骨盤を倒して"));
-                steps.push(cue(header, "30秒間キープ"));
-                steps.push(silent(header));
-                steps.push.apply(steps, counts(header, 1, 30));
-                var isLast = s === times && leg === 1;
-                if (!isLast) steps.push(cue(header, "足を変えて"), silent(header));
-              }
-            }
-            return steps;
-          }
-        }
-      ];
-
-      // ============================================================
-      // Sound: WAV file playback + beep + wake lock
-      // Leftmost slider = 0%, rightmost slider = 100% (default).
-      // ============================================================
-      var VOLUME_STEPS = [0, 0.2, 0.4, 0.6, 0.8, 1];
-      var VOLUME_LABELS = ["0%", "20%", "40%", "60%", "80%", "100%"];
-      var volumeIdx = 5;
-
-      var WAV_DIR = "./wav/";
-      var WAV_MAP = {
-        "始めます": "start.wav",
-        "お疲れさまでした": "goodjob.wav",
-        "伸ばして": "stretch.wav",
-        "足を変えて": "changeleg.wav",
-        "ゆっくり上げて": "slowup.wav",
-        "3秒キープ": "keep3s.wav",
-        "3秒間キープ": "keep3s.wav",
-        "ゆっくり下げて": "slowdown.wav",
-        "骨盤を倒して": "taoshite.wav",
-        "30秒間キープ": "keep30s.wav",
-        "つぶして": "tsubushite.wav",
-        "ゆるめて": "loosen.wav",
-        "グー": "gu.wav",
-        "チョキ": "choki.wav",
-        "裏チョキ": "urachoki.wav",
-        "パー": "pa.wav",
-        "足首を曲げて": "bend.wav",
-        "足首を伸ばして": "stretch.wav",
-        "膝を抱えて引き付ける": "holdknee.wav",
-        "20秒キープ": "keep20s.wav",
-        "上げて": "up.wav",
-        "下げて": "down.wav",
-        "ゆっくり開いて": "slowopen.wav",
-        "ゆっくり閉じて": "slowclose.wav",
-        "手足を変えて上げて": "changelegup.wav",
-        "戻して": "modo.wav",
-        "開いて": "open.wav",
-        "1秒キープ": "keep1s.wav",
-        "曲げて": "bend.wav",
-        "ゆっくり立って": "slowstand.wav",
-        "ゆっくり座って": "slowdown.wav",
-        "左足踏み出して": "rightlegforward.wav",
-        "元に戻って": "modo.wav",
-        "右足踏み出して": "leftlegforward.wav",
-        "5秒キープ": "keep5s.wav",
-        "5秒間キープ": "keep5s.wav",
-        "10秒キープ": "keep10s.wav",
-        "ゆっくり沈んで": "slowdown.wav",
-        "耐えて": "taete.wav",
-        "つま先を上げて": "toesup.wav",
-        "つま先立ちをして": "standtoes.wav",
-        "かかとを落とす": "dropdown.wav",
-        "足をお尻に引き付け前ももを伸ばす": "hikitsuke.wav",
-        "10秒リラックス": "relax10sec.wav",
-        "ちょっと休憩": "takeabreak.wav"
-      };
-      for (var sec = 1; sec <= 30; sec++) {
-        WAV_MAP[sec + "秒"] = "v" + sec + ".wav";
-      }
-
-      var wavCache = {};
-      var currentAudio = null;
-
-      function wavUrlFor(text) {
-        var file = WAV_MAP[text];
-        if (!file) return null;
-        return WAV_DIR + file;
-      }
-
-      function getWavAudio(text) {
-        var url = wavUrlFor(text);
-        if (!url) return null;
-        if (!wavCache[url]) {
-          var a = new Audio(url);
-          a.preload = "auto";
-          wavCache[url] = a;
-        }
-        return wavCache[url];
-      }
-
-      function preloadCommonWavs() {
-        ["始めます", "お疲れさまでした", "上げて", "下げて", "10秒リラックス"].forEach(function (t) {
-          getWavAudio(t);
-        });
-        for (var sec = 1; sec <= 30; sec++) {
-          getWavAudio(sec + "秒");
-        }
-      }
-      preloadCommonWavs();
-
-      function stopWav() {
-        if (currentAudio) {
-          try {
-            currentAudio.pause();
-            currentAudio.currentTime = 0;
-          } catch (e) {}
-          currentAudio = null;
-        }
-      }
-
-      function speak(text, volume) {
-        stopWav();
-        if (volume <= 0) return;
-        var a = getWavAudio(text);
-        if (!a) return;
-        try {
-          a.currentTime = 0;
-          a.volume = Math.max(0, Math.min(1, volume));
-          currentAudio = a;
-          var p = a.play();
-          if (p && p.catch) p.catch(function () {});
-        } catch (e) {}
-      }
-
-      function speechActive() {
-        return Boolean(currentAudio && !currentAudio.paused && !currentAudio.ended);
-      }
-
-      var audioCtx = null;
-      function beep(volume) {
-        if (volume <= 0) return;
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          var ctx = audioCtx;
-          if (ctx.state === "suspended") ctx.resume();
-          var osc = ctx.createOscillator();
-          var gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = 880;
-          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(Math.max(0.02, volume * 0.4), ctx.currentTime + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.22);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.25);
-        } catch (e) {}
-      }
-
-      var wakeLock = null;
-      function requestWakeLock() {
-        try {
-          if (navigator.wakeLock && navigator.wakeLock.request) {
-            navigator.wakeLock.request("screen").then(function (lock) { wakeLock = lock; }).catch(function () { wakeLock = null; });
-          }
-        } catch (e) { wakeLock = null; }
-      }
-      function releaseWakeLock() {
-        if (wakeLock) {
-          try { wakeLock.release().catch(function () {}); } catch (e) {}
-          wakeLock = null;
-        }
-      }
-
-      // ============================================================
-      // Local persistence: settings, volume and records kept in
-      // browser localStorage only (past 7 days retained).
-      // ============================================================
-      var STORAGE_KEY = "workoutbrist-stretch-shared-v1";
-      var settingsById = {};
-      EXERCISES.forEach(function (ex) {
-        settingsById[ex.id] = { times: ex.defaultTimes, reps: ex.defaultReps };
-      });
-      var sessionRecords = [];
-
-      function startOfDay(d) {
-        var x = new Date(d);
-        x.setHours(0, 0, 0, 0);
-        return x;
-      }
-      function pruneOldRecords() {
-        var cutoff = startOfDay(new Date());
-        cutoff.setDate(cutoff.getDate() - 6);
-        var before = sessionRecords.length;
-        sessionRecords = sessionRecords.filter(function (r) { return r.time >= cutoff; });
-        return sessionRecords.length !== before;
-      }
-      function persist() {
-        try {
-          var data = {
-            volumeIdx: volumeIdx,
-            settings: settingsById,
-            records: sessionRecords.map(function (r) {
-              return { exerciseId: r.exerciseId, name: r.name, time: r.time.toISOString() };
-            })
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (e) {}
-      }
-      function loadPersisted() {
-        var raw = null;
-        try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { return; }
-        if (!raw) return;
-        var data = null;
-        try { data = JSON.parse(raw); } catch (e) { return; }
-        if (!data || typeof data !== "object") return;
-        var v = Number(data.volumeIdx);
-        if (Number.isInteger(v) && v >= 0 && v < VOLUME_STEPS.length) {
-          volumeIdx = v;
-        }
-        if (data.settings && typeof data.settings === "object") {
-          EXERCISES.forEach(function (ex) {
-            var s = data.settings[ex.id];
-            if (!s) return;
-            var t = Number(s.times), r = Number(s.reps);
-            if (Number.isInteger(t) && t >= 1 && t <= 99 && Number.isInteger(r) && r >= 1 && r <= ex.repsMax) {
-              settingsById[ex.id] = { times: t, reps: r };
-            }
-          });
-        }
-        if (Array.isArray(data.records)) {
-          var loaded = [];
-          data.records.forEach(function (r) {
-            if (!r || typeof r !== "object") return;
-            var id = Number(r.exerciseId);
-            var ex = EXERCISES[id];
-            if (!ex || ex.id !== id) return;
-            var time = new Date(r.time);
-            if (isNaN(time.getTime())) return;
-            loaded.push({ exerciseId: id, name: ex.name, time: time });
-          });
-          sessionRecords = loaded;
-        }
-      }
-      loadPersisted();
-      if (pruneOldRecords()) persist();
-
-      var lastMenuScrollY = 0;
-
-      function $(id) { return document.getElementById(id); }
-      function syncVolumeUI() {
-        $("volume").value = String(volumeIdx);
-        $("volume-val").textContent = VOLUME_LABELS[volumeIdx] || "100%";
-      }
-      function showView(name) {
-        $("view-menu").classList.toggle("hidden", name !== "menu");
-        $("view-exercise").classList.toggle("hidden", name !== "exercise");
-        $("view-log").classList.toggle("hidden", name !== "log");
-        if (name === "menu") {
-          requestAnimationFrame(function () {
-            window.scrollTo(0, lastMenuScrollY);
-          });
-        } else {
-          window.scrollTo(0, 0);
-        }
-      }
-      function backToMenu() {
-        clearTimers();
-        stopWav();
-        releaseWakeLock();
-        player.phase = "idle";
-        renderMenu();
-        showView("menu");
-      }
-      function openLogFromExercise() {
-        clearTimers();
-        stopWav();
-        releaseWakeLock();
-        player.phase = "idle";
-        renderLog();
-        showView("log");
-      }
-
-      // ---------- menu ----------
-      function renderMenu() {
-        var list = $("menu-list");
-        list.innerHTML = "";
-        EXERCISES.forEach(function (ex) {
-          var s = settingsById[ex.id];
-          var todayStart = startOfDay(new Date());
-          var count = 0;
-          sessionRecords.forEach(function (r) { if (r.exerciseId === ex.id && r.time >= todayStart) count++; });
-          var sub = "全" + s.times + ex.unit;
-          if (ex.id === 9) sub += "・1セット" + s.reps + "回";
-          if (ex.id === 12) sub += "・キープ" + s.reps + "秒";
-          if (ex.id === 18) sub += "・スピード値" + s.reps;
-          var li = document.createElement("li");
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "menu-item";
-          btn.setAttribute("aria-label", ex.name + "を開く");
-          var left = document.createElement("span");
-          var nm = document.createElement("span");
-          nm.className = "menu-name";
-          nm.textContent = ex.name;
-          var sb = document.createElement("span");
-          sb.className = "menu-sub";
-          sb.textContent = sub;
-          left.appendChild(nm);
-          left.appendChild(sb);
-          btn.appendChild(left);
-          if (count > 0) {
-            var badge = document.createElement("span");
-            badge.className = "badge";
-            badge.textContent = "今日" + count + "回";
-            btn.appendChild(badge);
-          }
-          btn.addEventListener("click", function () { openExercise(ex.id); });
-          li.appendChild(btn);
-          list.appendChild(li);
-        });
-      }
-
-      // ---------- log (past 7 days table) ----------
-      function last7Days() {
-        var days = [];
-        for (var i = 0; i < 7; i++) {
-          var d = startOfDay(new Date());
-          d.setDate(d.getDate() - i);
-          days.push(d);
-        }
-        return days;
-      }
-      function sameDay(a, b) {
-        return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-      }
-      function renderLog() {
-        if (pruneOldRecords()) persist();
-        var body = $("log-body");
-        body.innerHTML = "";
-        $("log-actions").classList.remove("hidden");
-        $("log-confirm").classList.add("hidden");
-        if (sessionRecords.length === 0) {
-          var empty = document.createElement("div");
-          empty.className = "empty-note";
-          empty.textContent = "まだ記録がありません。種目を最後まで終えると、ここに表示されます。";
-          body.appendChild(empty);
-          return;
-        }
-        var days = last7Days();
-        var wrap = document.createElement("div");
-        wrap.className = "log-table-wrap";
-        var table = document.createElement("table");
-        table.className = "log-table";
-        table.setAttribute("aria-label", "過去7日分の実行記録");
-        var thead = document.createElement("thead");
-        var htr = document.createElement("tr");
-        var corner = document.createElement("th");
-        corner.scope = "col";
-        corner.textContent = "種目";
-        htr.appendChild(corner);
-        days.forEach(function (d) {
-          var th = document.createElement("th");
-          th.scope = "col";
-          th.textContent = (d.getMonth() + 1) + "/" + d.getDate();
-          htr.appendChild(th);
-        });
-        thead.appendChild(htr);
-        table.appendChild(thead);
-        var tbody = document.createElement("tbody");
-        EXERCISES.forEach(function (ex) {
-          var counts = days.map(function (d) {
-            var c = 0;
-            sessionRecords.forEach(function (r) {
-              if (r.exerciseId === ex.id && sameDay(r.time, d)) c++;
-            });
-            return c;
-          });
-          var total = counts.reduce(function (a, b) { return a + b; }, 0);
-          if (total === 0) return;
-          var tr = document.createElement("tr");
-          var nameTd = document.createElement("td");
-          nameTd.className = "log-cell-name";
-          nameTd.textContent = ex.name;
-          tr.appendChild(nameTd);
-          counts.forEach(function (c) {
-            var td = document.createElement("td");
-            if (c > 0) {
-              td.className = "log-cell-count";
-              td.textContent = c;
-            } else {
-              td.className = "log-cell-zero";
-              td.textContent = "-";
-            }
-            tr.appendChild(td);
-          });
-          tbody.appendChild(tr);
-        });
-        table.appendChild(tbody);
-        wrap.appendChild(table);
-        body.appendChild(wrap);
-      }
-
-      // ============================================================
-      // Exercise player
-      // ============================================================
-      var player = {
-        exercise: null,
-        phase: "idle", // idle | running | paused | done
-        renderedPhase: null,
-        steps: [],
-        idx: -1,
-        speedMode: false,
-        stepStart: 0,
-        remaining: 0,
-        timer: null,
-        poll: null,
-        recorded: false
-      };
-
-      function currentVolume() { return VOLUME_STEPS[volumeIdx] != null ? VOLUME_STEPS[volumeIdx] : 1; }
-
-      function periodFor(step) {
-        var ex = player.exercise;
-        if (player.speedMode && ex.speedable) return step && step.rest ? 1000 : 700;
-        if (ex.periodMs) return ex.periodMs(settingsById[ex.id].reps);
-        return 1000;
-      }
-      function playStep(step) {
-        if (step.beep) beep(currentVolume());
-        else if (step.speak) speak(step.speak, currentVolume());
-      }
-      function clearTimers() {
-        if (player.timer !== null) { clearTimeout(player.timer); player.timer = null; }
-        if (player.poll !== null) { clearInterval(player.poll); player.poll = null; }
-      }
-
-      function renderControls(phase) {
-        var controls = $("controls");
-        controls.innerHTML = "";
-        var canSpeed = Boolean(player.exercise && player.exercise.speedable);
-        function addBtn(label, cls, span, fn, ariaLabel) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.textContent = label;
-          b.className = "btn btn-big " + cls + " " + span;
-          if (ariaLabel) b.setAttribute("aria-label", ariaLabel);
-          b.addEventListener("click", fn);
-          controls.appendChild(b);
-          return b;
-        }
-        if (phase === "running") {
-          addBtn("ストップ", "btn-danger", "span3", stopPlayer);
-        } else if (phase === "paused") {
-          addBtn("リスタート", "btn-primary", "span2", resumePlayer);
-          addBtn("最初から", "", "", function () { startPlayer(false); });
-        } else if (phase === "done") {
-          addBtn("もう一度スタート", "btn-primary", "span3", function () { startPlayer(false); });
-          var row = document.createElement("div");
-          row.className = "span3";
-          row.style.display = "grid";
-          row.style.gridTemplateColumns = "1fr 1fr";
-          row.style.gap = "0.5rem";
-
-          var logBtn = document.createElement("button");
-          logBtn.type = "button";
-          logBtn.textContent = "実行記録を見る";
-          logBtn.className = "btn btn-big";
-          logBtn.addEventListener("click", openLogFromExercise);
-
-          var menuBtn = document.createElement("button");
-          menuBtn.type = "button";
-          menuBtn.textContent = "メニューに戻る";
-          menuBtn.className = "btn btn-big";
-          menuBtn.addEventListener("click", backToMenu);
-
-          row.appendChild(logBtn);
-          row.appendChild(menuBtn);
-          controls.appendChild(row);
-        } else if (canSpeed) {
-          addBtn("スタート", "btn-primary", "span2", function () { startPlayer(false); });
-          addBtn("SPEED", "btn-speed", "", function () { startPlayer(true); }, "スピードモードでスタート");
-        } else {
-          addBtn("スタート", "btn-primary", "span3", function () { startPlayer(false); });
-        }
-      }
-
-      function renderPlayer(forceControls) {
-        var ex = player.exercise;
-        var s = settingsById[ex.id];
-        var phase = player.phase;
-        var current = player.idx >= 0 ? player.steps[player.idx] : null;
-
-        $("ex-progress-head").textContent =
-          (phase === "idle" ? "全" + s.times + ex.unit : (current ? current.header : s.times + ex.unit)) +
-          (player.speedMode && phase !== "idle" ? " ・SPEED" : "");
-
-        var idleEl = $("cue-idle"), textEl = $("cue-text"), noteEl = $("cue-note"), trackEl = $("progress-track");
-        if (phase === "idle") {
-          idleEl.classList.remove("hidden");
-          textEl.classList.add("hidden");
-          trackEl.classList.add("hidden");
-          noteEl.classList.add("hidden");
-        } else {
-          idleEl.classList.add("hidden");
-          textEl.classList.remove("hidden");
-          textEl.textContent = phase === "done" ? "お疲れさまでした" : (current && current.display ? current.display : "");
-          if (phase === "running" || phase === "paused") {
-            trackEl.classList.remove("hidden");
-            var pct = player.steps.length > 0 && player.idx >= 0
-              ? Math.round(((player.idx + 1) / player.steps.length) * 100) : 0;
-            $("progress-bar").style.width = pct + "%";
-          } else {
-            trackEl.classList.add("hidden");
-          }
-          if (phase === "paused") {
-            noteEl.textContent = "一時停止中";
-            noteEl.className = "cue-note cue-note-strong";
-            noteEl.classList.remove("hidden");
-          } else if (phase === "done") {
-            noteEl.textContent = "記録に追加しました";
-            noteEl.className = "cue-note";
-            noteEl.classList.remove("hidden");
-          } else {
-            noteEl.classList.add("hidden");
-          }
-        }
-
-        if (forceControls || player.renderedPhase !== phase) {
-          renderControls(phase);
-          player.renderedPhase = phase;
-        }
-      }
-
-      function scheduleAdvance() {
-        clearTimers();
-        if (player.phase !== "running") return;
-        var current = player.steps[player.idx];
-        var period = periodFor(current);
-        var delay = Math.max(0, player.stepStart + period - performance.now());
-        player.timer = setTimeout(function () {
-          player.timer = null;
-          if (player.phase !== "running") return;
-          var isCountCue = current && current.speak && /^\d+秒$/.test(current.speak);
-          if (current && current.speak && !isCountCue && speechActive()) {
-            var cap = performance.now() + 2500;
-            player.poll = setInterval(function () {
-              if (player.phase !== "running") { clearTimers(); return; }
-              if (!speechActive() || performance.now() > cap) {
-                clearTimers();
-                advanceStep(true);
-              }
-            }, 100);
-          } else {
-            advanceStep(false);
-          }
-        }, delay);
-      }
-
-      function advanceStep(waitedForSpeech) {
-        if (player.phase !== "running") return;
-        var current = player.steps[player.idx];
-        var period = periodFor(current);
-        player.stepStart = waitedForSpeech ? performance.now() : player.stepStart + period;
-        var next = player.idx + 1;
-        if (next >= player.steps.length) {
-          finishPlayer();
-          return;
-        }
-        player.idx = next;
-        var step = player.steps[next];
-        renderPlayer(false);
-        if (step) playStep(step);
-        scheduleAdvance();
-      }
-
-      function finishPlayer() {
-        player.phase = "done";
-        clearTimers();
-        releaseWakeLock();
-        renderPlayer(false);
-        speak("お疲れさまでした", currentVolume());
-        if (!player.recorded) {
-          player.recorded = true;
-          sessionRecords.push({ exerciseId: player.exercise.id, name: player.exercise.name, time: new Date() });
-          pruneOldRecords();
-          persist();
-        }
-      }
-
-      function startPlayer(speed) {
-        stopWav();
-        clearTimers();
-        var ex = player.exercise;
-        var s = settingsById[ex.id];
-        var built = ex.build(s.times, s.reps);
-        var intro = { display: "始めます", speak: "始めます", header: "1/" + s.times + " " + ex.unit };
-        player.steps = [intro].concat(built);
-        player.recorded = false;
-        player.speedMode = speed;
-        player.idx = 0;
-        player.stepStart = performance.now();
-        player.phase = "running";
-        renderPlayer(false);
-        playStep(intro);
-        requestWakeLock();
-        scheduleAdvance();
-      }
-
-      function stopPlayer() {
-        var current = player.steps[player.idx];
-        player.remaining = Math.max(0, player.stepStart + periodFor(current) - performance.now());
-        player.phase = "paused";
-        clearTimers();
-        stopWav();
-        releaseWakeLock();
-        renderPlayer(false);
-      }
-
-      function resumePlayer() {
-        var current = player.steps[player.idx];
-        player.stepStart = performance.now() + player.remaining - periodFor(current);
-        player.phase = "running";
-        renderPlayer(false);
-        requestWakeLock();
-        scheduleAdvance();
-      }
-
-      function openExercise(id) {
-        if (!$("view-menu").classList.contains("hidden")) {
-          lastMenuScrollY = window.scrollY || window.pageYOffset || 0;
-        }
-        clearTimers();
-        stopWav();
-        releaseWakeLock();
-        var ex = EXERCISES[id];
-        player.exercise = ex;
-        player.phase = "idle";
-        player.renderedPhase = null;
-        player.steps = [];
-        player.idx = -1;
-        player.speedMode = false;
-        player.recorded = false;
-        $("ex-name").textContent = ex.name;
-        $("ex-explanation").textContent = ex.explanation;
-        var yt = $("btn-youtube");
-        if (ex.youtube) {
-          yt.href = ex.youtube;
-          yt.classList.remove("hidden");
-        } else {
-          yt.classList.add("hidden");
-        }
-        closeSettings();
-        renderPlayer(true);
-        showView("exercise");
-      }
-
-      // ---------- settings ----------
-      function closeSettings() {
-        $("settings-panel").classList.add("hidden");
-        $("btn-settings").setAttribute("aria-expanded", "false");
-        $("settings-error").classList.add("hidden");
-      }
-      $("btn-settings").addEventListener("click", function () {
-        var panel = $("settings-panel");
-        if (!panel.classList.contains("hidden")) { closeSettings(); return; }
-        var ex = player.exercise;
-        var s = settingsById[ex.id];
-        $("settings-std").textContent = ex.standardText;
-        $("label-times").textContent = ex.timesLabel;
-        $("label-reps").textContent = ex.repsLabel;
-        $("set-times").min = "1";
-        $("set-times").max = "99";
-        $("set-times").value = s.times;
-        $("set-reps").min = "1";
-        $("set-reps").max = String(ex.repsMax);
-        $("set-reps").value = s.reps;
-        $("settings-error").classList.add("hidden");
-        panel.classList.remove("hidden");
-        $("btn-settings").setAttribute("aria-expanded", "true");
-      });
-      $("btn-settings-apply").addEventListener("click", function () {
-        var ex = player.exercise;
-        var errEl = $("settings-error");
-        var rawT = $("set-times").value.trim();
-        var rawR = $("set-reps").value.trim();
-        var t = Number(rawT);
-        var r = Number(rawR);
-        function fail(msg) {
-          errEl.textContent = msg;
-          errEl.classList.remove("hidden");
-        }
-        if (rawT === "" || !Number.isInteger(t) || t < 1 || t > 99) {
-          fail("運動回数は1〜99のプラスの整数で入力してください。");
-          return;
-        }
-        if (rawR === "" || !Number.isInteger(r) || r < 1 || r > ex.repsMax) {
-          fail("1セットの回数（秒数・スピード値）は1〜" + ex.repsMax + "のプラスの整数で入力してください。");
-          return;
-        }
-        settingsById[ex.id] = { times: t, reps: r };
-        persist();
-        closeSettings();
-        renderPlayer(false);
-      });
-
-      // ---------- navigation & volume ----------
-      $("btn-back").addEventListener("click", backToMenu);
-      $("btn-open-log").addEventListener("click", function () {
-        renderLog();
-        showView("log");
-      });
-      $("btn-log-back").addEventListener("click", function () {
-        renderMenu();
-        showView("menu");
-      });
-      $("btn-clear").addEventListener("click", function () {
-        $("log-actions").classList.add("hidden");
-        $("log-confirm").classList.remove("hidden");
-      });
-      $("btn-clear-no").addEventListener("click", function () {
-        $("log-actions").classList.remove("hidden");
-        $("log-confirm").classList.add("hidden");
-      });
-      $("btn-clear-yes").addEventListener("click", function () {
-        sessionRecords = [];
-        persist();
-        renderLog();
-        renderMenu();
-      });
-      $("volume").addEventListener("input", function (e) {
-        volumeIdx = Number(e.target.value);
-        $("volume-val").textContent = VOLUME_LABELS[volumeIdx] || "100%";
-        if (currentAudio) {
-          try { currentAudio.volume = currentVolume(); } catch (err) {}
-        }
-        persist();
-      });
-
-      syncVolumeUI();
-      renderMenu();
-      showView("menu");
-    </script>
-  </body>
+     </div>
+     <div class="grid">
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          FcmToPdf
+         </span>
+         <span class="tag tag-platform tag-windows">
+          Windowsアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.11.03
+        </span>
+       </div>
+       <h3>
+        FcmToPdf
+       </h3>
+       <p class="desc">
+        CM300でもPDFで事前プレビュー！カッティングの失敗とシートの無駄をゼロにする『FcmToPdf』誕生
+        <br/>
+        ブラザーCM300のカッティングソフトCanvasWorkspaceではカッティングデータをPDFに出力できませんでした。
+                このソフトを使ってfcmファイルをPDFに変換すれば予めカットする線の確認や、重ね貼りする場合の重なり具合を紙に印刷すればよくわかり、カッティング失敗によるカッティングシートの無駄も省けます。
+        <br/>
+        Microsoft Storeからダウンロードしてください
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://apps.microsoft.com/store/detail/9NJQFMSW8W1W?cid=DevShareMCLPCB" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ⬇
+         </span>
+         Microsoft Storeからダウンロード
+        </a>
+        <a class="dl dl-secondary" download="FCM to PDF使用説明書Ver1.pdf" href="https://www.the-okazakis.net/filedownload/files/usefull/FCM to PDF.pdf">
+         <span class="ico">
+          ⬇
+         </span>
+         FCM to PDF使用説明書Ver1.pdf
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/FcmtoPdf">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card mobile-hide">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          花掛け印刷
+         </span>
+         <span class="tag tag-platform tag-windows">
+          Windowsアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        花掛け印刷（Windows EXE版）
+       </h3>
+       <p class="desc">
+        このアプリは、町会・自治会などの&ldquo;花代（寄付）&rdquo;の受付を、パソコンで記録・印刷するためのものです。
+       </p>
+       <p class="desc">
+        1.氏名と金額を入力すると、縦書きの花掛けを印刷できます。現金だけでなく、酒やビールなど&ldquo;物品&rdquo;での奉納にも対応しています。のしの文字のイラストやエビのイラストのイメージをPNGファイルで表示できます。
+        <br/>
+        2.読み仮名を自動入力します。氏名、読み仮名は全部入力しなくとも、一部だけでデータを検索して候補を表示し、選択できます。
+        <br/>
+       </p>
+       <p class="desc">
+        Microsoft Storeからダウンロードしてください
+        <br/>
+        ※Windowsアプリです スマフォでは使えません
+        <br/>
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://apps.microsoft.com/store/detail/9NPLC585VJZB?cid=DevShareMCLPCS" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ⬇
+         </span>
+         Microsoft Storeからダウンロード
+        </a>
+        <a class="dl dl-secondary" download="花掛け印刷使用説明書Ver23.pdf" href="https://www.the-okazakis.net/filedownload/files/usefull/HanaPrint_UsersManualVer23.pdf">
+         <span class="ico">
+          ⬇
+         </span>
+         花掛け印刷使用説明書Ver23.pdf
+        </a>
+        <a class="dl dl-secondary" href="https://opentype.jp/aoyagireisho.htm" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ⬇
+         </span>
+         毛筆フォントダウンロード
+        </a>
+        <a class="dl dl-secondary" download="のし画像.png" href="https://www.the-okazakis.net/filedownload/files/usefull/nosi.png">
+         <span class="ico">
+          ⬇
+         </span>
+         のし画像.png
+        </a>
+        <a class="dl dl-secondary" download="えび画像.png" href="https://www.the-okazakis.net/filedownload/files/usefull/ebi.png">
+         <span class="ico">
+          ⬇
+         </span>
+         えび画像.png
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/HanaPrintCsharp/">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          AppliMon
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        SwitchBot電気器具動作終了をお知らせするアプリ AppliMon
+       </h3>
+       <p class="desc">
+        SwitchBotスマートプラグ専用。洗濯機など電気機器の動作終了を音声でお知らせします。2個のスマートプラグに対応。洗濯機の乾燥後のしわ防止運転にも対応し、通知までの待ち時間を設定できます。以前のWashNotifをリニューアルしました。お手数ですがWashNotifをアンインストールして、新たにAppliMonをインストールし各種設定値を再設定してください。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/AppliMon11.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/AppliMon">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          NotificationReader
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.12.01
+        </span>
+       </div>
+       <h3>
+        通知読み上げアプリ NotificationReader
+       </h3>
+       <p class="desc">
+        キーワードを読み上げるか、除外して読み上げるか選択できる機能を追加しました
+        <br/>
+        スマフォの音量を小さくしてスマホに届いた通知読み上げを聞き逃してしまわないように、通知音を個別の音量に設定できるようにしました
+        <br/>
+        スマホに届いた通知を音声で読み上げます。手が離せない時や、画面を見るのが大変な時に便利です。Android 13以降ではセキュリティ保護のためアクセス制限があります。右上の「︙」&rarr;「注意点・設定」を開いて確認してください。Googleカレンダーの通知も読み上げできます。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/NotificationReader120.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/NotificationReader">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          EyeDrop
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        目薬タイマー EyeDropTimer
+       </h3>
+       <p class="desc">
+        目を閉じていても使える音声・バイブ付きタイマー。1分・5分または設定値に対応しています。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/EyeDropTimerV11.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/EyeDropTimer110">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          Jiggling
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        貧乏ゆすり Jiggling
+       </h3>
+       <p class="desc">
+        貧乏ゆすりで膝・股関節の改善を。1日2時間を目標に！トレーニングは自動記録します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/Jiggling310.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/Jiggling310">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          積算温度管理
+         </span>
+         <span class="tag tag-platform">
+          Arduino用
+         </span>
+        </div>
+       </div>
+       <h3>
+        トマトの収穫時期が判る積算温度計
+       </h3>
+       <p class="desc">
+        Arduino UNO R4 WiFiとDHT11を使い、開花日からの積算温度をGoogleスプレッドシートへ記録します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/Tomato">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card mobile-hide">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          花掛け印刷
+         </span>
+         <span class="tag tag-platform tag-windows">
+          Windowsアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        花掛け印刷（Windows python版）
+       </h3>
+       <p class="desc">
+        花掛け（寄付）の氏名・金額を記録して印刷できるアプリです。以前公開していたExcel VBA版を、Excel不要で動くWindows用のスタンドアロン版に作り直しました。紙のサイズ・フォント・文字位置・のし文字やエビの画像の貼り付けなど、印刷レイアウトを画面上で細かく調整できます。当日の集計・印刷や、氏名で検索して過去の記録を呼び出す機能もあります。データはCSVなのでExcel版のデータも使えます。Python 3の実行環境が必要です。導入方法・使い方は「その他花掛けダウンロード」をご覧ください。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/HanaPrint_Python.zip">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.zip)
+        </a>
+        <a class="dl dl-secondary" href="https://www.the-okazakis.net/filedownload/files/usefull/Python_install.zip">
+         <span class="ico">
+          ⬇
+         </span>
+         Python導入ファイル (.zip)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/hanaprintpython">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card mobile-hide">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          花掛け印刷
+         </span>
+         <span class="tag tag-platform tag-windows">
+          Windowsアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        花掛け印刷（Excel VBA）
+       </h3>
+       <p class="desc">
+        Windows単体で動くバージョン（下の&ldquo;花掛け印刷（Windows版）&rdquo;）も新しく公開しました。お祭りや盆踊りなどの花掛け（寄付）の金額・氏名を印刷し、記録・集計まで行えるExcel VBAです。名簿を登録すると入力途中で候補が表示され、印刷前にはプレビューで確認できます。ダウンロードしたファイルは初期状態ではVBAマクロが無効です。有効にする方法はMicrosoftの説明ページをご覧ください。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/Donation.xlsm">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.xlsm)
+        </a>
+        <a class="dl dl-secondary" href="https://learn.microsoft.com/ja-jp/microsoft-365-apps/security/internet-macros-blocked">
+         <span class="ico">
+          ?
+         </span>
+         マクロを有効にする方法 (Microsoft)
+        </a>
+       </div>
+      </article>
+     </div>
+    </div>
+    <!-- 美味しいレシピ -->
+    <div class="tab-panel" id="panel-recipe">
+     <div class="section-head">
+      <h2>
+       美味しいレシピ
+      </h2>
+      <p>
+       岡崎家の手作りレシピ集。PDFでダウンロードできます。
+      </p>
+     </div>
+     <div class="grid">
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/Churrasco.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        🍖
+       </span>
+       <h3>
+        シュラスコ
+       </h3>
+       <p>
+        ブラジルの名物料理。固まり肉を美味しく食べる。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/mentai.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        🥖
+       </span>
+       <h3>
+        明太バゲット
+       </h3>
+       <p>
+        捏ねないのでラクチン。毎週焼いてます。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/epi.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        🥓
+       </span>
+       <h3>
+        ベーコンエピ
+       </h3>
+       <p>
+        オートリーズで捏ね不要。大好きです。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/pizza.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        🍕
+       </span>
+       <h3>
+        美味しいピザ生地
+       </h3>
+       <p>
+        高加水でもっちりフワフワのピザ生地。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/muffin.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        <img alt="レモンマフィン" height="30" src="https://www.the-okazakis.net/filedownload/icons/muffin.png" width="30"/>
+       </span>
+       <h3>
+        レモンマフィン
+       </h3>
+       <p>
+        レモンでさっぱりしたマフィン。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/daifuku.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        <img alt="豆大福" height="30" src="https://www.the-okazakis.net/filedownload/icons/daihuku.png" width="30"/>
+       </span>
+       <h3>
+        豆大福
+       </h3>
+       <p>
+        赤えんどうを入れて、豆がいっぱいの豆大福。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+     </div>
+     <div class="list-cta">
+      <a class="btn btn-outline" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe_list.php">
+       レシピ一覧をすべて見る
+      </a>
+     </div>
+    </div>
+    <!-- カッティングデータ（4フォルダ親カード ＋ 子フォルダカード） -->
+    <div class="tab-panel" id="panel-cutting">
+     <div class="section-head">
+      <h2>
+       カッティングデータ
+       <span class="badge">
+        All New 2026.11.26
+       </span>
+      </h2>
+      <p>
+       カッティングマシンで、シートを切るためのデータです
+      </p>
+     </div>
+     <div class="cutting-groups">
+      <!-- 1. 動物 (animals) -->
+      <section class="cutting-group-card">
+       <div class="cutting-group-header">
+        <h3>
+         動物
+        </h3>
+       </div>
+       <div class="sub-grid">
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           尖った猫がスノーボード
+          </h4>
+         </div>
+         <img alt="尖った猫がスノーボードのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/tabby_cat/tabby_cat.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="tabby_cat.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/tabby_cat/tabby_cat.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           パンダがスキー
+          </h4>
+         </div>
+         <img alt="パンダがスキーのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/panda/panda_ski.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="panda_ski.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/panda/panda_ski.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           パンダ
+          </h4>
+         </div>
+         <img alt="パンダのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/panda/panda.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="panda.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/panda/panda.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           シマエナガ
+          </h4>
+         </div>
+         <img alt="シマエナガのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/snow_fairy/snow_fairy.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="snow_fairy.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/snow_fairy/snow_fairy.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           3羽のシマエナガ
+          </h4>
+         </div>
+         <img alt="3羽のシマエナガのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/snow_fairy/3snow_fairy.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="3snow_fairy.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/snow_fairy/3snow_fairy.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ゴマフアザラシの赤ちゃん
+          </h4>
+         </div>
+         <img alt="ゴマフアザラシのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/baby_spotted_seal/baby_spotted_seal.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="baby_spotted_seal.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/baby_spotted_seal/baby_spotted_seal.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           カンガルー親子のドライブ
+          </h4>
+         </div>
+         <img alt="カンガルー親子のドライブのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/kangaroo/kangaroo.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="kangaroo.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/kangaroo/kangaroo.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           尖ったコアラ
+          </h4>
+         </div>
+         <img alt="尖ったコアラのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/koala/koala.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="koala.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/koala/koala.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           イワトビペンギン
+          </h4>
+         </div>
+         <img alt="イワトビペンギンのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/penguin/penguin.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="penguin.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/penguin/penguin.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           犬タクシー
+          </h4>
+         </div>
+         <img alt="犬タクシーのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/puppy_taxi/puppy_taxi.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="puppy_taxi.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/puppy_taxi/puppy_taxi.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり猫
+          </h4>
+         </div>
+         <img alt="ひょっこり猫のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/cat1.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat1.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/cat1.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこりとんがり猫
+          </h4>
+         </div>
+         <img alt="ひょっこりとんがり猫のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/cat2.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat2.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/cat2.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり犬
+          </h4>
+         </div>
+         <img alt="ひょっこり犬のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/dog.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="dog.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/dog.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり赤ちゃん
+          </h4>
+         </div>
+         <img alt="ひょっこり赤ちゃんのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/baby.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="baby.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/baby.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり塀から猫
+          </h4>
+         </div>
+         <img alt="ひょっこり塀から猫のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on2/cat2-1.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat2-1.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on2/cat2-1.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり塀からとんがり猫
+          </h4>
+         </div>
+         <img alt="ひょっこり塀からとんがり猫のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on2/cat2-2.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat2-2.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on2/cat2-2.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+       </div>
+      </section>
+      <!-- 2. 車デカール (car_decal) -->
+      <section class="cutting-group-card">
+       <div class="cutting-group-header">
+        <h3>
+         車デカール
+        </h3>
+       </div>
+       <div class="sub-grid">
+        <!-- 昭和育ち・通常版カッティング -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           昭和育ちのドライバーが運転中
+          </h4>
+          <p>
+           カッティングデータです
+          </p>
+         </div>
+         <img alt="昭和育ちのドライバー・通常版" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver/senior_driver.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="senior_driver.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver/senior_driver.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 通常バージョン -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           昭和育ちのドライバー
+          </h4>
+          <p>
+           カッティングデータではありません。印刷して貼り付けるデータです
+          </p>
+         </div>
+         <img alt="昭和育ちのドライバー・夏" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/senior_driver2.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="senior_driver2.png" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/senior_driver2.png">
+           <span class="ico">
+            ⬇
+           </span>
+           PNGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 夏バージョン -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           昭和育ちのドライバー・夏
+          </h4>
+          <p>
+           カッティングデータではありません。印刷して貼り付けるデータです
+          </p>
+         </div>
+         <img alt="昭和育ちのドライバー・夏" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/summer_driver.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="summer_driver.png" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/summer_driver.png">
+           <span class="ico">
+            ⬇
+           </span>
+           PNGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 冬バージョン -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           昭和育ちのドライバー・冬
+          </h4>
+          <p>
+           カッティングデータではありません。印刷して貼り付けるデータです
+          </p>
+         </div>
+         <img alt="昭和育ちのドライバー・冬" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/winter_driver.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="winter_driver.png" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/winter_driver.png">
+           <span class="ico">
+            ⬇
+           </span>
+           PNGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 猫が乗っています -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           猫が乗っています
+          </h4>
+         </div>
+         <img alt="猫が乗っています" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/cat_on_board/cat_on_board1.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat_on_board1.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/cat_on_board/cat_on_board1.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 尖った猫が乗っています -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           尖った猫が乗っています
+          </h4>
+         </div>
+         <img alt="尖った猫が乗っています" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/cat_on_board/cat_on_board2.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat_on_board2.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/cat_on_board/cat_on_board2.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+       </div>
+      </section>
+      <!-- 3. Tシャツワンポイント (t-shuts) -->
+      <section class="cutting-group-card">
+       <div class="cutting-group-header">
+        <h3>
+         Tシャツワンポイント
+        </h3>
+       </div>
+       <div class="sub-grid">
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           趣味のパンつくり
+          </h4>
+         </div>
+         <img alt="趣味のパンつくりのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/bread/bread.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="bread.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/bread/bread.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           フライフィッシング
+          </h4>
+         </div>
+         <img alt="フライフィッシングのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/fishing/fishing.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="fishing.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/fishing/fishing.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           レーニング
+          </h4>
+         </div>
+         <img alt="トレーニングのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/gym/machine_workout.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="machin_workout.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/gym/machine_workout.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           南の島の休日
+          </h4>
+          <p>
+           憧れの南の島での休日
+          </p>
+         </div>
+         <img alt="南の島の休日のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/vacation/vacation.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="vacation.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/vacation/vacation.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+       </div>
+      </section>
+      <!-- 4. その他 (others) -->
+      <section class="cutting-group-card">
+       <div class="cutting-group-header">
+        <h3>
+         その他
+        </h3>
+       </div>
+       <div class="sub-grid">
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           置き配しても良いニャン
+          </h4>
+         </div>
+         <img alt="置き配しても良いニャンのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/others/package_drop/drop_packages_here.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="drop_packages_here.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/others/package_drop/drop_packages_here.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           置き配はNGだニャン
+          </h4>
+         </div>
+         <img alt="置き配はNGだニャンのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/others/package_drop/no_package_drop-off.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="no_package_drop-off.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/others/package_drop/no_package_drop-off.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           カットテストパターン
+          </h4>
+         </div>
+         <img alt="カットテストパターンのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/others/cut_test_pattern/cut_test_pattern.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cut_test_pattern.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/others/cut_test_pattern/cut_test_pattern.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+       </div>
+      </section>
+     </div>
+    </div>
+    <!-- YouTube動画 -->
+    <div class="tab-panel" id="panel-youtube">
+     <div class="section-head">
+      <h2>
+       YouTube動画
+      </h2>
+      <p>
+       岡崎さんが撮影・公開している各種再生リストです。ぜひご覧ください。
+      </p>
+     </div>
+     <div class="grid">
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          YouTube
+         </span>
+         <span class="tag tag-platform">
+          再生リスト
+         </span>
+        </div>
+       </div>
+       <h3>
+        全部の動画（岡崎さんの動画）
+       </h3>
+       <p class="desc">
+        岡崎さんの動画がすべて詰まった再生リストです。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.youtube.com/playlist?list=PLd9UVQd8kzeI" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ▶
+         </span>
+         再生リストを開く
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          YouTube
+         </span>
+         <span class="tag tag-platform">
+          再生リスト
+         </span>
+        </div>
+       </div>
+       <h3>
+        イルミネーション
+       </h3>
+       <p class="desc">
+        イルミネーションの綺麗な動画を集めました。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.youtube.com/playlist?list=PLdpHphZBY44Q" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ▶
+         </span>
+         再生リストを開く
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          YouTube
+         </span>
+         <span class="tag tag-platform">
+          再生リスト
+         </span>
+        </div>
+       </div>
+       <h3>
+        花火
+       </h3>
+       <p class="desc">
+        迫力ある花火大会の動画です。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.youtube.com/playlist?list=PLSKymo3T5Nzg" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ▶
+         </span>
+         再生リストを開く
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          YouTube
+         </span>
+         <span class="tag tag-platform">
+          再生リスト
+         </span>
+        </div>
+       </div>
+       <h3>
+        飛びます Fly
+       </h3>
+       <p class="desc">
+        ドローンやジップラインの空撮・爽快動画です。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.youtube.com/playlist?list=PLeSH0UyJDNFiyk2OXJ3KUB7FZilnKQ-AG" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ▶
+         </span>
+         再生リストを開く
+        </a>
+       </div>
+      </article>
+     </div>
+    </div>
+   </div>
+  </section>
+ </body>
 </html>

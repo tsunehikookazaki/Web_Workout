@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="ja">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   岡崎さんの健康アプリと美味しいレシピ | the-okazakis.net
+  </title>
+  <meta content="シニア世代のための健康アプリ、便利なアプリ、手作りの美味しいレシピ、カッティングデータを無料で公開しています。" name="description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+    <style>
+      .tabs {
+        overflow: visible;
+      }
+      .tabs .container {
+        height: auto;
+        overflow: visible;
+      }
+      .tabs .tab-radio {
+        display: none;
+      }
+      .tabs .tab-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: relative;
+        z-index: 10;
+      }
+      .tabs .tab-nav label {
+        cursor: pointer;
+        user-select: none;
+      }
+      @media (max-width: 768px) {
+        .tabs .tab-nav {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .tabs .tab-panel {
+        display: none;
+        height: auto;
+        overflow: visible;
+      }
+      #tab-health:checked ~ .tab-nav label[for="tab-health"],
+      #tab-useful:checked ~ .tab-nav label[for="tab-useful"],
+      #tab-recipe:checked ~ .tab-nav label[for="tab-recipe"],
+      #tab-cutting:checked ~ .tab-nav label[for="tab-cutting"],
+      #tab-youtube:checked ~ .tab-nav label[for="tab-youtube"] {
+        background: #fff;
+        color: #2b6cb0;
+        font-weight: 700;
+        border-bottom: 3px solid #3182ce;
+      }
+      #tab-health:checked ~ #panel-health,
+      #tab-useful:checked ~ #panel-useful,
+      #tab-recipe:checked ~ #panel-recipe,
+      #tab-cutting:checked ~ #panel-cutting,
+      #tab-youtube:checked ~ #panel-youtube {
+        display: block;
+      }
+
+      .announcement {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+        text-align: left;
+        display: flex;
+        justify-content: flex-start;
+      }
+      .announcement .container {
+        display: inline-block;
+        width: auto;
+        max-width: 100%;
+        text-align: left;
+        line-height: 1.8;
+        background: #48bb78;
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+
+      .cutting-groups {
+        display: grid;
+        gap: 24px;
+      }
+      .cutting-group-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .cutting-group-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #edf2f7;
+      }
+      .cutting-group-header h3 {
+        margin: 0;
+      }
+      .cutting-folder-path {
+        font-size: 0.85rem;
+        color: #4a5568;
+        background: #f7fafc;
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+      .sub-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 16px;
+      }
+      .sub-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+        background: #fafafa;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .sub-card-title {
+        margin: 0 0 4px;
+        font-size: 1rem;
+      }
+      .sub-card-folder {
+        font-size: 0.8rem;
+        color: #718096;
+        margin: 0;
+      }
+      .sub-preview {
+        width: 100%;
+        height: 150px;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid #edf2f7;
+        border-radius: 8px;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+    </style>
+ </head>
+ <body>
+  <a id="top">
+  </a>
+  <!-- ヘッダー -->
+  <header class="site-header">
+   <div class="container">
+    <a class="brand-mark" href="#top">
+     <span aria-hidden="true" class="brand-logo">
+      岡
+     </span>
+     <span>
+      the-okazakis.net
+     </span>
+    </a>
+    <nav aria-label="サポート" class="header-links">
+     <a href="https://www.the-okazakis.net/support/form.html">
+      お問い合わせ
+     </a>
+     <a href="https://www.the-okazakis.net/support/qa.php">
+      Q&amp;A
+     </a>
+    </nav>
+   </div>
+  </header>
+  <!-- ヒーロー -->
+  <section class="hero">
+   <div class="container">
+    <div>
+     <span class="hero-badge">
+      シニア世代を元気に応援
+     </span>
+     <h1>
+      <span class="accent3">
+       健康アプリ
+      </span>
+      と
+      <br/>
+      <span class="accent2">
+       便利なアプリ
+      </span>
+      <br/>
+      <span class="accent">
+       美味しいレシピ
+      </span>
+      を
+      <br/>
+      あなたの毎日に
+      <br/>
+      カッティングデータも
+     </h1>
+     <p>
+      体を動かすアプリ、暮らしを助ける便利なアプリ、そして手作りの美味しいレシピやカッティングデータを無料で公開しています。どうぞご自由にお使いください。
+     </p>
+    </div>
+    <div class="hero-image">
+     <picture>
+      <source media="(max-width: 768px)" srcset="https://www.the-okazakis.net/filedownload/images/image2/hero-illustration-mobile.png"/>
+      <img alt="ストレッチをする岡崎さん夫婦のイラスト" src="https://www.the-okazakis.net/filedownload/images/image2/hero-illustration.png"/>
+     </picture>
+    </div>
+   </div>
+  </section>
+  <!-- 新着情報バナー -->
+  <div class="announcement">
+   <div class="container">
+    <strong>
+     ✨ 新着！
+    </strong>
+    通知読み上げアプリ  NotificationReaderの音声ボリュームを、本体ボリュームとは別に設定できる機能を追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    運動実施お知らせアプリLet&rsquo;ｓDoItのお知らせ文書入力機能追加。声のパラメーターを入力して声を変えられる機能追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    WorkioutBristの二重に起動する不具合を修正
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    カッティングマシンで使えるいろいろなカッティンググデータ　.svgを追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    FcmToPdf ブラザーのカッティングマシン CM300でデータをPDF変換するアプリを追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    マシンを使ったワークアウトを記録する TrainingMachineを追加
+    <br/>
+    <strong>
+     ✨ 新着！
+    </strong>
+    花掛け印刷（Windows EXE版）を追加しました！町内会・自治会の花掛け管理が簡単に！
+   </div>
+  </div>
+  <!-- タブ -->
+  <section class="tabs">
+   <div class="container">
+    <input checked="" class="tab-radio" id="tab-health" name="tab" type="radio"/>
+    <input class="tab-radio" id="tab-useful" name="tab" type="radio"/>
+    <input class="tab-radio" id="tab-recipe" name="tab" type="radio"/>
+    <input class="tab-radio" id="tab-cutting" name="tab" type="radio"/>
+    <input class="tab-radio" id="tab-youtube" name="tab" type="radio"/>
+    <div class="tab-nav" role="tablist">
+     <label for="tab-health">
+      健康アプリ
+     </label>
+     <label for="tab-useful">
+      便利なアプリ
+     </label>
+     <label for="tab-recipe">
+      美味しいレシピ
+     </label>
+     <label for="tab-cutting">
+      カッティングデータ
+     </label>
+     <label for="tab-youtube">
+      YouTube動画
+     </label>
+    </div>
+    <!-- 健康アプリ -->
+    <div class="tab-panel" id="panel-health">
+     <div class="section-head">
+      <h2>
+       健康アプリ
+      </h2>
+      <p>
+       毎日の運動を楽しく続けるためのAndroidアプリです。
+      </p>
+     </div>
+     <div class="note">
+      <strong>
+       ご利用の前に：
+      </strong>
+      Android 13以上対応です。iPhoneではご利用いただけません。インストール時に「不明なアプリ」と警告が出た場合は、「設定」&rarr;「この提供元を許可」でインストールしてください。その他アクセス権の許可が必要です。掛け声などは
+            VOX：ずんだもん を使用しています。
+     </div>
+     <div class="grid">
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          WorkoutBrist
+         </span>
+         <span class="tag tag-platform tag-android">
+          Webアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.12.04
+        </span>
+       </div>
+       <h3>
+        WorkioutBristのWeb版
+       </h3>
+       <p class="desc">
+        WorkioutBristをWebで使えるようにしました
+        <br/>
+        アプリをインストールするのは面倒だ！という人のために、Web版のアプリにしました。WindowsとAndroidでは動作確認済みです。手持ちの古いPhoneでは動作確認できました、新しい機種では未確認です。<br>
+        web版ではリモコンシャッターは使えません。
+      
+       </p>
+      <div class="downloads" style="display: flex; flex-wrap: wrap; gap: 8px;">
+  <a class="dl dl-primary" href="https://www.the-okazakis.net/webversion/web_workoutbrist.html">
+    <span class="ico">⬇</span>
+    オープン
+  </a>
+  <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/WorkoutBrist" rel="noopener noreferrer" target="_blank">
+    <span class="ico">&lt;/&gt;</span>
+    GitHubでソースを見る
+  </a>
+</div>
+       </div>
+      </article>
+ <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          WorkoutBrist
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.11.28
+        </span>
+       </div>
+       <h3>
+        ワークアウトと早歩きを合体
+       </h3>
+       <p class="desc">
+        WorkioutBristの二重に起動する不具合を修正しました
+        <br/>
+        ワークアウトと早歩きの2つをインストールするのは面倒だ！という人のために、
+                2つのアプリを合体しました。右上の三点メニューにJTRC熟年体育大学リサーチセンターへのリンクを追加しました。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/WorkoutBrist13.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/WorkoutBrist">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          LetsDoIt
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.11.30
+        </span>
+       </div>
+       <h3>
+        健康アプリ連携管理 LetsDoIt
+       </h3>
+       <p class="desc">
+        お知らせ文書入力機能を追加。声のパラメーターを入力して声を変えられる機能を追加しました ピッチ1.1　スピード1.0で女性　ピッチ0.6　スピード1.0で男性
+        <br/>
+        アプリに時刻を設定して自動で開く機能を追加しました。3つの時刻を設定できます。昨日ワークアウトをしていなかったら、今日こそ忘れずに
+        <br/>
+        インストール時にアプリに通知の送信を許可してください。
+        <br/>
+        設定や使用方法は右上の縦3点をクリックしてください。
+        <br/>
+        ワークアウトや早歩き、ステップ運動の前日の結果をLetsDoItで一元管理。前日の結果が一覧で分かります。新しいTrainingMachineも連携します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/LetsDoIt122.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/LetsDoIt">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          Step
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        ステップ運動 Step
+       </h3>
+       <p class="desc">
+        ステップ運動で足の衰え防止！階段や段差でも。トレーニングは自動記録されます。ほかのアプリを実施中でもバックグラウンドで実行。右上「&hellip;」の&ldquo;アプリの完全停止&rdquo;で停止します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/Step140.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/Step">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          TrainingMachine
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.11.09
+        </span>
+       </div>
+       <h3>
+        マシンを使ってワークアウト TrainingMachine
+       </h3>
+       <p class="desc">
+        筋トレマシンを使うとき、負荷や椅子の位置などを記録して、実施した運動の記録も７日間記憶するようにしました。予め各値を入力できます。マシンの表示順序を変更できるようにしました（長押しで並び替え）。右上のメニューボタンで使い方を表示します。結果をLetsDoItでお知らせ。
+        <br/>
+        設定値を変えたときの動きを修正
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/TrainingMachine123.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/TrainingMachine">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          Stretch
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        腰・膝向け Workout &amp; Stretch
+       </h3>
+       <h5 class="desc-heading">
+        ワークアウトと早歩きの2つをアプリを合体したWorkoutBristを使用して下さい
+       </h5>
+       <p class="desc">
+        バックグラウンドでも動作するようにしました。
+  		ほかのアプリを起動してもカウントは続きます。
+  		ボタンデザインを統一して、運動履歴も見やすくしました。
+  		YouTubeのリンクを修正し、号令音が出ない不具合を修正しました。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/WorkoutStretchPro200.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/WorkoutStretchPro200">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          Walk
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        早歩き計 Briskwalk
+       </h3>
+       <h5 class="desc-heading">
+        ワークアウトと早歩きの2つをアプリを合体したWorkoutBristを使用して下さい
+       </h5>
+       <p class="desc">
+        15分以上の早歩きで持久力UP。普通歩きと早歩きを3分ずつ交代して記録します。100均やホームセンターで売っているBluetoothのリモコンシャッターで操作できます。ほかのアプリを実施中でもバックグラウンドで実行。右上「&hellip;」の&ldquo;アプリの完全停止&rdquo;で停止します。歩数も記録します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/workoutstretch/Briskwalk381.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/Briskwalk381">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+     </div>
+    </div>
+    <!-- 便利なアプリ -->
+    <div class="tab-panel" id="panel-useful">
+     <div class="section-head">
+      <h2>
+       便利なアプリ
+      </h2>
+      <p>
+       暮らしのちょっとした「困った」を助けるアプリ・ツールです。
+      </p>
+     </div>
+     <div class="grid">
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          FcmToPdf
+         </span>
+         <span class="tag tag-platform tag-windows">
+          Windowsアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.11.03
+        </span>
+       </div>
+       <h3>
+        FcmToPdf
+       </h3>
+       <p class="desc">
+        CM300でもPDFで事前プレビュー！カッティングの失敗とシートの無駄をゼロにする『FcmToPdf』誕生
+        <br/>
+        ブラザーCM300のカッティングソフトCanvasWorkspaceではカッティングデータをPDFに出力できませんでした。
+                このソフトを使ってfcmファイルをPDFに変換すれば予めカットする線の確認や、重ね貼りする場合の重なり具合を紙に印刷すればよくわかり、カッティング失敗によるカッティングシートの無駄も省けます。
+        <br/>
+        Microsoft Storeからダウンロードしてください
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://apps.microsoft.com/store/detail/9NJQFMSW8W1W?cid=DevShareMCLPCB" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ⬇
+         </span>
+         Microsoft Storeからダウンロード
+        </a>
+        <a class="dl dl-secondary" download="FCM to PDF使用説明書Ver1.pdf" href="https://www.the-okazakis.net/filedownload/files/usefull/FCM to PDF.pdf">
+         <span class="ico">
+          ⬇
+         </span>
+         FCM to PDF使用説明書Ver1.pdf
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/FcmtoPdf">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card mobile-hide">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          花掛け印刷
+         </span>
+         <span class="tag tag-platform tag-windows">
+          Windowsアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        花掛け印刷（Windows EXE版）
+       </h3>
+       <p class="desc">
+        このアプリは、町会・自治会などの&ldquo;花代（寄付）&rdquo;の受付を、パソコンで記録・印刷するためのものです。
+       </p>
+       <p class="desc">
+        1.氏名と金額を入力すると、縦書きの花掛けを印刷できます。現金だけでなく、酒やビールなど&ldquo;物品&rdquo;での奉納にも対応しています。のしの文字のイラストやエビのイラストのイメージをPNGファイルで表示できます。
+        <br/>
+        2.読み仮名を自動入力します。氏名、読み仮名は全部入力しなくとも、一部だけでデータを検索して候補を表示し、選択できます。
+        <br/>
+       </p>
+       <p class="desc">
+        Microsoft Storeからダウンロードしてください
+        <br/>
+        ※Windowsアプリです　スマフォでは使えません
+        <br/>
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://apps.microsoft.com/store/detail/9NPLC585VJZB?cid=DevShareMCLPCS" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ⬇
+         </span>
+         Microsoft Storeからダウンロード
+        </a>
+        <a class="dl dl-secondary" download="花掛け印刷使用説明書Ver23.pdf" href="https://www.the-okazakis.net/filedownload/files/usefull/HanaPrint_UsersManualVer23.pdf">
+         <span class="ico">
+          ⬇
+         </span>
+         花掛け印刷使用説明書Ver23.pdf
+        </a>
+        <a class="dl dl-secondary" href="https://opentype.jp/aoyagireisho.htm" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ⬇
+         </span>
+         毛筆フォントダウンロード
+        </a>
+        <a class="dl dl-secondary" download="のし画像.png" href="https://www.the-okazakis.net/filedownload/files/usefull/nosi.png">
+         <span class="ico">
+          ⬇
+         </span>
+         のし画像.png
+        </a>
+        <a class="dl dl-secondary" download="えび画像.png" href="https://www.the-okazakis.net/filedownload/files/usefull/ebi.png">
+         <span class="ico">
+          ⬇
+         </span>
+         えび画像.png
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/HanaPrintCsharp/">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          AppliMon
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        SwitchBot電気器具動作終了をお知らせするアプリ AppliMon
+       </h3>
+       <p class="desc">
+        SwitchBotスマートプラグ専用。洗濯機など電気機器の動作終了を音声でお知らせします。2個のスマートプラグに対応。洗濯機の乾燥後のしわ防止運転にも対応し、通知までの待ち時間を設定できます。以前のWashNotifをリニューアルしました。お手数ですがWashNotifをアンインストールして、新たにAppliMonをインストールし各種設定値を再設定してください。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/AppliMon11.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/AppliMon">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          NotificationReader
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+        <span class="badge">
+         New 2026.12.01
+        </span>
+       </div>
+       <h3>
+        通知読み上げアプリ NotificationReader
+       </h3>
+       <p class="desc">
+        キーワードを読み上げるか、除外して読み上げるか選択できる機能を追加しました
+        <br/>
+        スマフォの音量を小さくしてスマホに届いた通知読み上げを聞き逃してしまわないように、通知音を個別の音量に設定できるようにしました
+        <br/>
+        スマホに届いた通知を音声で読み上げます。手が離せない時や、画面を見るのが大変な時に便利です。Android 13以降ではセキュリティ保護のためアクセス制限があります。右上の「︙」&rarr;「注意点・設定」を開いて確認してください。Googleカレンダーの通知も読み上げできます。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/NotificationReader120.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/NotificationReader">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          EyeDrop
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        目薬タイマー EyeDropTimer
+       </h3>
+       <p class="desc">
+        目を閉じていても使える音声・バイブ付きタイマー。1分・5分または設定値に対応しています。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/EyeDropTimerV11.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/EyeDropTimer110">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          Jiggling
+         </span>
+         <span class="tag tag-platform tag-android">
+          Androidアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        貧乏ゆすり Jiggling
+       </h3>
+       <p class="desc">
+        貧乏ゆすりで膝・股関節の改善を。1日2時間を目標に！トレーニングは自動記録します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/Jiggling310.apk">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.apk)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/Jiggling310">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          積算温度管理
+         </span>
+         <span class="tag tag-platform">
+          Arduino用
+         </span>
+        </div>
+       </div>
+       <h3>
+        トマトの収穫時期が判る積算温度計
+       </h3>
+       <p class="desc">
+        Arduino UNO R4 WiFiとDHT11を使い、開花日からの積算温度をGoogleスプレッドシートへ記録します。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/Tomato">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card mobile-hide">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          花掛け印刷
+         </span>
+         <span class="tag tag-platform tag-windows">
+          Windowsアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        花掛け印刷（Windows python版）
+       </h3>
+       <p class="desc">
+        花掛け（寄付）の氏名・金額を記録して印刷できるアプリです。以前公開していたExcel VBA版を、Excel不要で動くWindows用のスタンドアロン版に作り直しました。紙のサイズ・フォント・文字位置・のし文字やエビの画像の貼り付けなど、印刷レイアウトを画面上で細かく調整できます。当日の集計・印刷や、氏名で検索して過去の記録を呼び出す機能もあります。データはCSVなのでExcel版のデータも使えます。Python 3の実行環境が必要です。導入方法・使い方は「その他花掛けダウンロード」をご覧ください。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/HanaPrint_Python.zip">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.zip)
+        </a>
+        <a class="dl dl-secondary" href="https://www.the-okazakis.net/filedownload/files/usefull/Python_install.zip">
+         <span class="ico">
+          ⬇
+         </span>
+         Python導入ファイル (.zip)
+        </a>
+        <a class="dl dl-secondary" href="https://github.com/tsunehikookazaki/hanaprintpython">
+         <span class="ico">
+          &lt;/&gt;
+         </span>
+         GitHubでソースを見る
+        </a>
+       </div>
+      </article>
+      <article class="card mobile-hide">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          花掛け印刷
+         </span>
+         <span class="tag tag-platform tag-windows">
+          Windowsアプリ
+         </span>
+        </div>
+       </div>
+       <h3>
+        花掛け印刷（Excel VBA）
+       </h3>
+       <p class="desc">
+        Windows単体で動くバージョン（下の&ldquo;花掛け印刷（Windows版）&rdquo;）も新しく公開しました。お祭りや盆踊りなどの花掛け（寄付）の金額・氏名を印刷し、記録・集計まで行えるExcel VBAです。名簿を登録すると入力途中で候補が表示され、印刷前にはプレビューで確認できます。ダウンロードしたファイルは初期状態ではVBAマクロが無効です。有効にする方法はMicrosoftの説明ページをご覧ください。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.the-okazakis.net/filedownload/files/usefull/Donation.xlsm">
+         <span class="ico">
+          ⬇
+         </span>
+         ダウンロード (.xlsm)
+        </a>
+        <a class="dl dl-secondary" href="https://learn.microsoft.com/ja-jp/microsoft-365-apps/security/internet-macros-blocked">
+         <span class="ico">
+          ?
+         </span>
+         マクロを有効にする方法 (Microsoft)
+        </a>
+       </div>
+      </article>
+     </div>
+    </div>
+    <!-- 美味しいレシピ -->
+    <div class="tab-panel" id="panel-recipe">
+     <div class="section-head">
+      <h2>
+       美味しいレシピ
+      </h2>
+      <p>
+       岡崎家の手作りレシピ集。PDFでダウンロードできます。
+      </p>
+     </div>
+     <div class="grid">
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/Churrasco.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        🍖
+       </span>
+       <h3>
+        シュラスコ
+       </h3>
+       <p>
+        ブラジルの名物料理。固まり肉を美味しく食べる。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/mentai.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        🥖
+       </span>
+       <h3>
+        明太バゲット
+       </h3>
+       <p>
+        捏ねないのでラクチン。毎週焼いてます。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/epi.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        🥓
+       </span>
+       <h3>
+        ベーコンエピ
+       </h3>
+       <p>
+        オートリーズで捏ね不要。大好きです。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/pizza.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        🍕
+       </span>
+       <h3>
+        美味しいピザ生地
+       </h3>
+       <p>
+        高加水でもっちりフワフワのピザ生地。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/muffin.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        <img alt="レモンマフィン" height="30" src="https://www.the-okazakis.net/filedownload/icons/muffin.png" width="30"/>
+       </span>
+       <h3>
+        レモンマフィン
+       </h3>
+       <p>
+        レモンでさっぱりしたマフィン。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+      <a class="recipe-card" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe/daifuku.pdf" rel="noopener noreferrer" target="_blank">
+       <span aria-hidden="true" class="r-icon">
+        <img alt="豆大福" height="30" src="https://www.the-okazakis.net/filedownload/icons/daihuku.png" width="30"/>
+       </span>
+       <h3>
+        豆大福
+       </h3>
+       <p>
+        赤えんどうを入れて、豆がいっぱいの豆大福。
+       </p>
+       <span class="r-link">
+        PDFを開く &rarr;
+       </span>
+      </a>
+     </div>
+     <div class="list-cta">
+      <a class="btn btn-outline" href="https://www.the-okazakis.net/filedownload/files/recipe/recipe_list.php">
+       レシピ一覧をすべて見る
+      </a>
+     </div>
+    </div>
+    <!-- カッティングデータ（4フォルダ親カード ＋ 子フォルダカード） -->
+    <div class="tab-panel" id="panel-cutting">
+     <div class="section-head">
+      <h2>
+       カッティングデータ
+       <span class="badge">
+        All New 2026.11.26
+       </span>
+      </h2>
+      <p>
+       カッティングマシンで、シートを切るためのデータです
+      </p>
+     </div>
+     <div class="cutting-groups">
+      <!-- 1. 動物 (animals) -->
+      <section class="cutting-group-card">
+       <div class="cutting-group-header">
+        <h3>
+         動物
+        </h3>
+       </div>
+       <div class="sub-grid">
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           尖った猫がスノーボード
+          </h4>
+         </div>
+         <img alt="尖った猫がスノーボードのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/tabby_cat/tabby_cat.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="tabby_cat.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/tabby_cat/tabby_cat.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           パンダがスキー
+          </h4>
+         </div>
+         <img alt="パンダがスキーのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/panda/panda_ski.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="panda_ski.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/panda/panda_ski.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           パンダ
+          </h4>
+         </div>
+         <img alt="パンダのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/panda/panda.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="panda.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/panda/panda.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           シマエナガ
+          </h4>
+         </div>
+         <img alt="シマエナガのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/snow_fairy/snow_fairy.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="snow_fairy.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/snow_fairy/snow_fairy.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           3羽のシマエナガ
+          </h4>
+         </div>
+         <img alt="3羽のシマエナガのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/snow_fairy/3snow_fairy.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="3snow_fairy.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/snow_fairy/3snow_fairy.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ゴマフアザラシの赤ちゃん
+          </h4>
+         </div>
+         <img alt="ゴマフアザラシのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/baby_spotted_seal/baby_spotted_seal.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="baby_spotted_seal.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/baby_spotted_seal/baby_spotted_seal.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           カンガルー親子のドライブ
+          </h4>
+         </div>
+         <img alt="カンガルー親子のドライブのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/kangaroo/kangaroo.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="kangaroo.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/kangaroo/kangaroo.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           尖ったコアラ
+          </h4>
+         </div>
+         <img alt="尖ったコアラのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/koala/koala.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="koala.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/koala/koala.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           イワトビペンギン
+          </h4>
+         </div>
+         <img alt="イワトビペンギンのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/penguin/penguin.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="penguin.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/penguin/penguin.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           犬タクシー
+          </h4>
+         </div>
+         <img alt="犬タクシーのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/puppy_taxi/puppy_taxi.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="puppy_taxi.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/puppy_taxi/puppy_taxi.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり猫
+          </h4>
+         </div>
+         <img alt="ひょっこり猫のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/cat1.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat1.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/cat1.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこりとんがり猫
+          </h4>
+         </div>
+         <img alt="ひょっこりとんがり猫のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/cat2.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat2.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/cat2.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり犬
+          </h4>
+         </div>
+         <img alt="ひょっこり犬のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/dog.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="dog.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/dog.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり赤ちゃん
+          </h4>
+         </div>
+         <img alt="ひょっこり赤ちゃんのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/baby.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="baby.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on1/baby.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり塀から猫
+          </h4>
+         </div>
+         <img alt="ひょっこり塀から猫のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on2/cat2-1.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat2-1.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on2/cat2-1.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           ひょっこり塀からとんがり猫
+          </h4>
+         </div>
+         <img alt="ひょっこり塀からとんがり猫のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on2/cat2-2.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat2-2.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/animals/what's_going_on2/cat2-2.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+       </div>
+      </section>
+      <!-- 2. 車デカール (car_decal) -->
+      <section class="cutting-group-card">
+       <div class="cutting-group-header">
+        <h3>
+         車デカール
+        </h3>
+       </div>
+       <div class="sub-grid">
+        <!-- 昭和育ち・通常版カッティング -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           昭和育ちのドライバーが運転中
+          </h4>
+          <p>
+           カッティングデータです
+          </p>
+         </div>
+         <img alt="昭和育ちのドライバー・通常版" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver/senior_driver.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="senior_driver.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver/senior_driver.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 通常バージョン -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           昭和育ちのドライバー
+          </h4>
+          <p>
+           カッティングデータではありません。印刷して貼り付けるデータです
+          </p>
+         </div>
+         <img alt="昭和育ちのドライバー・夏" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/senior_driver2.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="senior_driver2.png" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/senior_driver2.png">
+           <span class="ico">
+            ⬇
+           </span>
+           PNGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 夏バージョン -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           昭和育ちのドライバー・夏
+          </h4>
+          <p>
+           カッティングデータではありません。印刷して貼り付けるデータです
+          </p>
+         </div>
+         <img alt="昭和育ちのドライバー・夏" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/summer_driver.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="summer_driver.png" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/summer_driver.png">
+           <span class="ico">
+            ⬇
+           </span>
+           PNGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 冬バージョン -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           昭和育ちのドライバー・冬
+          </h4>
+          <p>
+           カッティングデータではありません。印刷して貼り付けるデータです
+          </p>
+         </div>
+         <img alt="昭和育ちのドライバー・冬" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/winter_driver.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="winter_driver.png" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/senior_driver2/winter_driver.png">
+           <span class="ico">
+            ⬇
+           </span>
+           PNGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 猫が乗っています -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           猫が乗っています
+          </h4>
+         </div>
+         <img alt="猫が乗っています" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/cat_on_board/cat_on_board1.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat_on_board1.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/cat_on_board/cat_on_board1.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+        <!-- 尖った猫が乗っています -->
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           尖った猫が乗っています
+          </h4>
+         </div>
+         <img alt="尖った猫が乗っています" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/cat_on_board/cat_on_board2.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cat_on_board2.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/car_decal/cat_on_board/cat_on_board2.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+       </div>
+      </section>
+      <!-- 3. Tシャツワンポイント (t-shuts) -->
+      <section class="cutting-group-card">
+       <div class="cutting-group-header">
+        <h3>
+         Tシャツワンポイント
+        </h3>
+       </div>
+       <div class="sub-grid">
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           趣味のパンつくり
+          </h4>
+         </div>
+         <img alt="趣味のパンつくりのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/bread/bread.png">
+          <div class="downloads">
+           <a class="dl dl-primary" download="bread.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/bread/bread.svg">
+            <span class="ico">
+             ⬇
+            </span>
+            SVGダウンロード
+           </a>
+          </div>
+         </img>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           フライフィッシング
+          </h4>
+         </div>
+         <img alt="フライフィッシングのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/fishing/fishing.png">
+          <div class="downloads">
+           <a class="dl dl-primary" download="fishing.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/fishing/fishing.svg">
+            <span class="ico">
+             ⬇
+            </span>
+            SVGダウンロード
+           </a>
+          </div>
+         </img>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           レーニング
+          </h4>
+         </div>
+         <img alt="トレーニングのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/gym/machine_workout.png">
+          <div class="downloads">
+           <a class="dl dl-primary" download="machin_workout.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/gym/machine_workout.svg">
+            <span class="ico">
+             ⬇
+            </span>
+            SVGダウンロード
+           </a>
+          </div>
+         </img>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           南の島の休日
+          </h4>
+          憧れの南の島での休日
+         </div>
+         <img alt="南の島の休日のプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/vacation/vacation.png">
+          <div class="downloads">
+           <a class="dl dl-primary" download="vacation.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/t-shuts/vacation/vacation.svg">
+            <span class="ico">
+             ⬇
+            </span>
+            SVGダウンロード
+           </a>
+          </div>
+         </img>
+        </article>
+       </div>
+      </section>
+      <!-- 4. その他 (others) -->
+      <section class="cutting-group-card">
+       <div class="cutting-group-header">
+        <h3>
+         その他
+        </h3>
+       </div>
+       <div class="sub-grid">
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           置き配しても良いニャン
+          </h4>
+         </div>
+         <img alt="置き配しても良いニャンのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/others/package_drop/drop_packages_here.png">
+          <div class="downloads">
+           <a class="dl dl-primary" download="drop_packages_here.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/others/package_drop/drop_packages_here.svg">
+            <span class="ico">
+             ⬇
+            </span>
+            SVGダウンロード
+           </a>
+          </div>
+         </img>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           置き配はNGだニャン
+          </h4>
+         </div>
+         <img alt="置き配はNGだニャンのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/others/package_drop/no_package_drop-off.png">
+          <div class="downloads">
+           <a class="dl dl-primary" download="no_package_drop-off.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/others/package_drop/no_package_drop-off.svg">
+            <span class="ico">
+             ⬇
+            </span>
+            SVGダウンロード
+           </a>
+          </div>
+         </img>
+        </article>
+        <article class="sub-card">
+         <div>
+          <h4 class="sub-card-title">
+           カットテストパターン
+          </h4>
+         </div>
+         <img alt="カットテストパターンのプレビュー画像" class="sub-preview" src="https://www.the-okazakis.net/filedownload/files/cutting/others/cut_test_pattern/cut_test_pattern.png"/>
+         <div class="downloads">
+          <a class="dl dl-primary" download="cut_test_pattern.svg" href="https://www.the-okazakis.net/filedownload/files/cutting/others/cut_test_pattern/cut_test_pattern.svg">
+           <span class="ico">
+            ⬇
+           </span>
+           SVGダウンロード
+          </a>
+         </div>
+        </article>
+       </div>
+      </section>
+     </div>
+    </div>
+    <!-- YouTube動画 -->
+    <div class="tab-panel" id="panel-youtube">
+     <div class="section-head">
+      <h2>
+       YouTube動画
+      </h2>
+      <p>
+       岡崎さんが撮影・公開している各種再生リストです。ぜひご覧ください。
+      </p>
+     </div>
+     <div class="grid">
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          YouTube
+         </span>
+         <span class="tag tag-platform">
+          再生リスト
+         </span>
+        </div>
+       </div>
+       <h3>
+        全部の動画（岡崎さんの動画）
+       </h3>
+       <p class="desc">
+        岡崎さんの動画がすべて詰まった再生リストです。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.youtube.com/playlist?list=PLd9UVQd8kzeI" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ▶
+         </span>
+         再生リストを開く
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          YouTube
+         </span>
+         <span class="tag tag-platform">
+          再生リスト
+         </span>
+        </div>
+       </div>
+       <h3>
+        イルミネーション
+       </h3>
+       <p class="desc">
+        イルミネーションの綺麗な動画を集めました。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.youtube.com/playlist?list=PLdpHphZBY44Q" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ▶
+         </span>
+         再生リストを開く
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          YouTube
+         </span>
+         <span class="tag tag-platform">
+          再生リスト
+         </span>
+        </div>
+       </div>
+       <h3>
+        花火
+       </h3>
+       <p class="desc">
+        迫力ある花火大会の動画です。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.youtube.com/playlist?list=PLSKymo3T5Nzg" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ▶
+         </span>
+         再生リストを開く
+        </a>
+       </div>
+      </article>
+      <article class="card">
+       <div class="card-top">
+        <div class="card-tags">
+         <span class="tag">
+          YouTube
+         </span>
+         <span class="tag tag-platform">
+          再生リスト
+         </span>
+        </div>
+       </div>
+       <h3>
+        飛びます Fly
+       </h3>
+       <p class="desc">
+        ドローンやジップラインの空撮・爽快動画です。
+       </p>
+       <div class="downloads">
+        <a class="dl dl-primary" href="https://www.youtube.com/playlist?list=PLeSH0UyJDNFiyk2OXJ3KUB7FZilnKQ-AG" rel="noopener noreferrer" target="_blank">
+         <span class="ico">
+          ▶
+         </span>
+         再生リストを開く
+        </a>
+       </div>
+      </article>
+     </div>
+    </div>
+   </div>
+  </section>
+ </body>
+</html>
